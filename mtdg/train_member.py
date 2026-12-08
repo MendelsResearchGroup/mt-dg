@@ -25,12 +25,8 @@ def dataset(recipe, split, fold, ae, part, bank, labels, normalizer=None):
     x = np.load(path, mmap_mode='r').reshape(len(names), 10, 2, recipe['frames_per_run'], 8)
     temps = recipe['temperatures']
     y = np.array([[labels[name, t] for t in temps] for name in names])
-    # Frame energy is already encoded by the AE. The extra tensor arguments
-    # preserve the archived trainer interface and do not provide model features.
-    d = make_data(x, np.zeros(x.shape[:-1], np.float32), np.ones((*x.shape[:3], 2), np.float32),
-                  y, 0 if part == 'test' else len(training), temps, None, normalizer)
-    d['summary_descriptors'] = np.zeros((len(names), len(temps), 1), np.float32)
-    return d
+    return make_data(x, y, 0 if part == 'test' else len(training), temps, normalizer)
+
 
 
 def main():

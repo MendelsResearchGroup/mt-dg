@@ -1,4 +1,4 @@
-"""Fit one trajectory predictor. Splits, sweeps and HPC live outside this module."""
+"""Fit and evaluate one trajectory predictor."""
 import copy
 import numpy as np
 import torch
@@ -33,20 +33,16 @@ def predict(model, data, mutant_ids):
     """Evaluate the predictor on every frame from both starts."""
     model.eval()
     frames = np.clip((data['latents'][mutant_ids] - data['mu']) / data['sd'], -10., 10.)
-    y = model(torch.from_numpy(frames), data['query_t'][None].expand(len(mutant_ids), -1),
-              summary_descriptors=torch.from_numpy(data['summary_descriptors'][mutant_ids]))
+    y = model(torch.from_numpy(frames), data['query_t'][None].expand(len(mutant_ids), -1))
     return y.numpy() * data['scale'] + data['baseline']
 
 
 def training_batch(data, mutant_ids, frames, rng):
     """Sample aligned frames and assemble the model's named inputs."""
-    x, u, counts, *scores = sample_training(data, mutant_ids, frames, rng)
-    descriptors = data.get('summary_descriptors')
-    return dict(latents=torch.as_tensor(x),
-                query_t=data['query_t'][None].expand(len(mutant_ids), -1),
-                energies=torch.as_tensor(u), counts=torch.as_tensor(counts),
-                hlda_projection=torch.as_tensor(scores[0]) if scores else None,
-                summary_descriptors=None if descriptors is None else torch.as_tensor(descriptors[mutant_ids]))
+    sampled = sample_training(data, mutant_ids, frames, rng)
+    return dict(latents=torch.from_numpy(sampled),
+                query_t=data['query_t'][None].expand(len(mutant_ids), -1))
+
 
 
 def train_step(model, optimizer, batch, target, epoch):
@@ -73,9 +69,7 @@ def fit(d, c, init, fixed=None, maxepochs=2000, patience=350):
     latent_dim = int(d['latents'].shape[-1])
     if 'latent_dim' in c and int(c['latent_dim']) != latent_dim:
         raise ValueError(f"Config latent_dim={c['latent_dim']} does not match data width {latent_dim}")
-    if c.get('energy_mode', d['energy_mode']) != d['energy_mode']:
-        raise ValueError('Config energy_mode does not match data preprocessing mode')
-    config = dict(c, latent_dim=latent_dim, energy_mode=d['energy_mode'])
+    config = dict(c, latent_dim=latent_dim)
     model = MomentPredictor(config, d['source_t'])
     opt = torch.optim.AdamW(model.parameters(), lr=c['lr'], weight_decay=c['weight_decay'])
     best, best_epoch, best_state, history = float('inf'), 0, None, []

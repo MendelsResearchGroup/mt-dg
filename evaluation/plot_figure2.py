@@ -9,7 +9,7 @@ import pandas as pd
 
 here = Path(__file__).resolve().parent
 data = here / 'data'
-pred = pd.read_csv(data / 'figure2_predictions.csv').merge(pd.read_csv(data / 'figure2_static_geometry_energy.csv'),
+pred = pd.read_csv(data / 'figure2_predictions.csv').merge(pd.read_csv(data / 'figure2_static_target_label.csv'),
                   on=['mutant', 'temperature_K'], validate='one_to_one')
 assert len(pred) == 380
 temps = np.sort(pred.temperature_K.unique())
@@ -20,7 +20,6 @@ def values(column):
 y = values('reference')
 multi = values('ten_temperatures_all_labels')
 assert y.shape == (38, 10)
-curves = pd.read_csv(data / 'figure2_curves.csv')
 matrix = pd.read_csv(data / 'aligned_matrix.csv').pivot(
     index=['initial_training_mutants', 'source_temperatures'], columns='metric', values='value'
 ).rename(columns={'mean_within_temperature_r2': 'R2', 'mae': 'MAE'})
@@ -32,27 +31,21 @@ trajectory_styles = {
     'multi': dict(color='#24577A'),
     'same': dict(color='#AD622F', marker='o', markersize=3.8, markeredgewidth=0),
 }
-for condition, line in [('All targets', '-'), ('Target only', '--')]:
-    for arm, style in trajectory_styles.items():
-        rows = curves[(curves.label_temperatures == condition) & (curves.source_temperatures == arm)].sort_values('temperature_K')
-        np.testing.assert_array_equal(rows.temperature_K, temps)
-        axes[0].plot(temps, rows.MAE, line, **style)
-        axes[1].plot(temps, rows.R2, line, **style)
-single_error = values('static_geometry_energy') - y
-single_style = dict(color='#81489A', marker='^', markersize=4)
-axes[0].plot(temps, np.abs(single_error).mean(axis=0), '-', **single_style)
-axes[1].plot(temps, 1 - (single_error**2).sum(axis=0) / ((y-y.mean(axis=0))**2).sum(axis=0),
-             '-', **single_style)
-axes[0].set_ylabel('MAE (kJ/mol)');axes[1].set_ylabel('Within-temperature R²')
-for ax in axes[:2]:ax.set_xlabel('Target temperature (K)')
-from matplotlib.lines import Line2D
-top.legend(handles=[
-    Line2D([], [], **trajectory_styles['multi'], label='Trajectories at 10 temperatures'),
-    Line2D([], [], **trajectory_styles['same'], label='Trajectories at target temperature'),
-    Line2D([], [], **single_style, label='Static structure + energy'),
-    Line2D([], [], color='.25', ls='-', label='Labels at all 10 temperatures'),
-    Line2D([], [], color='.25', ls='--', label='Labels at target temperature only')],
-    loc='outside upper center',ncol=2,fontsize=9,frameon=False)
+series = [
+    ('One folded structure', 'static_target_label', dict(color='#81489A', marker='^', markersize=4)),
+    ('Target-temperature trajectories', 'target_temperature_target_label', trajectory_styles['same']),
+    ('Multitemperature trajectories', 'ten_temperatures_target_label', trajectory_styles['multi']),
+]
+for label, column, style in series:
+    error = values(column) - y
+    axes[0].plot(temps, np.abs(error).mean(axis=0), label=label, **style)
+    axes[1].plot(temps, 1 - (error**2).sum(axis=0) / ((y-y.mean(axis=0))**2).sum(axis=0), **style)
+axes[0].set_ylabel('MAE (kJ/mol)')
+axes[1].set_ylabel('Within-temperature R²')
+for ax in axes[:2]:
+    ax.set_xlabel('Target temperature (K)')
+top.legend(*axes[0].get_legend_handles_labels(), loc='outside upper center',
+           ncol=3, fontsize=9, frameon=False)
 def parity(ax,y,v,point_colors=None):
     lo,hi=min(y.min(),v.min()),max(y.max(),v.max())
     ax.plot([lo,hi],[lo,hi],'--',color='.6',lw=.8)

@@ -1,0 +1,119 @@
+"""Rebuild Figure 3, the SI benchmark table and paired comparisons from the supplement."""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+PANELS = {
+    (340, "dG"): ["IFUM / fine-tuned", "IFUM / fresh task network"],
+    (340, "ddG"): ["ThermoMPNN / fine-tuned", "ThermoMPNN / fresh task network",
+                   "PROSTATA / notebook", "PROSTATA / end-to-end", "RaSP / locally trained"],
+    (300, "ddG"): ["PROSTATA / notebook", "PROSTATA / end-to-end", "RaSP / locally trained", "PROSTATA / released",
+                   "RaSP / released", "FoldX", "Rosetta Cartesian-ddG"],
+}
+
+
+def reference_values(grid, temp, target):
+    values = {}
+    for name, rows in grid.groupby("mutant"):
+        rows = rows.sort_values("T_K")
+        t, y = rows.T_K.to_numpy(), rows["DeltaG (kJ/mol)"].to_numpy()
+        if len(t) != 25 or t[0] != 340 or np.any(np.diff(t) <= 0):
+            raise ValueError(f"Unexpected reference temperatures for {name}")
+        if temp == 340:
+            values[name] = y[0]
+        else:
+            def design(t):
+                return np.column_stack([np.ones_like(t), (t-400)/100, ((t-400)-t*np.log(t/400))/10])
+            coeff = np.linalg.lstsq(design(t), y, rcond=None)[0]
+            values[name] = (design(np.array([temp])) @ coeff).item()
+    ref = pd.Series(values)
+    return ref if target == "dG" else (ref - ref.WT).drop("WT")
+
+
+def score(data):
+    pred = pd.read_csv(data / "predictions.csv")
+    grid = pd.read_csv(data / "reference_grid.csv")
+    schemes = json.loads((data / "splits.json").read_text())
+    for splits in schemes.values():
+        assert len(splits) == 8
+        for fold in splits:
+            train, val, test, refit = (set(fold[k]) for k in ["train", "validation", "test", "refit"])
+            assert not train & val and not refit & test and refit == train | val
+    results, paired = [], []
+    for (temp, target), shown in PANELS.items():
+        expected = reference_values(grid, temp, target).sort_index()
+        for scheme in (["absolute"] if target == "dG" else ["known_wt", "point"]):
+            held = sorted(m for fold in schemes[scheme] for m in fold["test"])
+            assert held == list(expected.index)
+        group = pred[(pred.temperature == temp) & (pred.target == target)]
+        predictions = group.pivot(index="mutant", columns="method", values="prediction").sort_index()
+        truth = group.pivot(index="mutant", columns="method", values="truth").sort_index()
+        assert list(predictions.index) == list(expected.index) and np.isfinite(predictions).all().all()
+        for col in truth:
+            np.testing.assert_allclose(truth[col], expected, rtol=0, atol=1e-6)
+        required = {"MT-dG", *shown}
+        if temp == 340:
+            required.add(("IFUM" if target == "dG" else "ThermoMPNN") + " / validation-selected init.")
+        if target == "ddG":
+            required.update(["PROSTATA / notebook", "PROSTATA / fixed recipe"])
+        assert set(predictions) == required
+        error = predictions - truth
+        indices = np.random.default_rng(temp).integers(len(expected), size=(10000, len(expected)))
+        for method in predictions:
+            ae = error[method].abs().to_numpy()
+            low, high = np.quantile(ae[indices].mean(axis=1), [.025, .975])
+            r2 = 1 - error[method].pow(2).sum() / (truth[method]-truth[method].mean()).pow(2).sum()
+            results.append(dict(temperature=temp, target=target, method=method, n=len(ae),
+                                mae=ae.mean(), r2=r2, low=low, high=high))
+            if method != "MT-dG":
+                delta = error["MT-dG"].abs().to_numpy() - ae
+                lo, hi = np.quantile(delta[indices].mean(axis=1), [.025, .975])
+                paired.append(dict(temperature=temp, target=target, comparator=method,
+                                   mae_difference=delta.mean(), low=lo, high=hi))
+    return pd.DataFrame(results), pd.DataFrame(paired)
+
+
+def write_outputs(output, scores, paired):
+    figures, tables = output / "figures", output / "tables"
+    for directory in [figures, tables]:
+        directory.mkdir(parents=True, exist_ok=True)
+    scores.to_csv(tables / "benchmark_scores.csv", index=False)
+    paired.to_csv(tables / "benchmark_paired.csv", index=False)
+    layout = (HERE / "data/benchmark/figure_layout.tex.in").read_text()
+    contrasts = paired.set_index(["temperature", "target", "comparator"])
+    rows = [r"\begingroup\small", r"\begin{longtable}{llrrl}",
+            r"\caption{Benchmark scores by target. MAE and its conditional 95\% mutant-bootstrap interval are in kJ mol$^{-1}$.}\label{tab:allbench}\\",
+            r"\toprule Target & Model & MAE & $R^2$ & 95\% interval\\\midrule"]
+    for (temp, target), methods in PANELS.items():
+        frame = scores[(scores.temperature == temp) & (scores.target == target)].set_index("method")
+        latex = r"\Delta G" if target == "dG" else r"\Delta\Delta G"
+        for method in list(frame.index.drop("MT-dG")) + ["MT-dG"]:
+            r = frame.loc[method]
+            rows.append(f"{temp} K ${latex}$ & {method} & {r.mae:.3f} & {r.r2:.3f} & "
+                        + f"[{r.low:.2f}, {r.high:.2f}] " + r"\\")
+        title = f"{temp} K, ${latex}$" + (" (extrapolated)" if temp == 300 else "")
+        ref = frame.loc["MT-dG", "mae"]
+        lines = [rf"\benchtarget{{{title}}}{{{ref:.2f}}}"]
+        for method in methods:
+            if temp == 300 and method in {"PROSTATA / released", "FoldX"}:
+                lines.append(r"\addlinespace[7pt]")
+            delta = contrasts.loc[(temp, target, method)]
+            ci = rf"\cirow{{{delta.low:.5f}}}{{{delta.mae_difference:.5f}}}{{{delta.high:.5f}}}"
+            label = method.replace(" / ", ", ").replace("fresh task network", "fresh task weights")
+            lines.append(f"{label} & {frame.loc[method, 'mae']:.2f} & " + ci + r"\\")
+        layout = layout.replace(f"%ROWS_{temp}_{target}%", "\n".join(lines))
+    (figures / "benchmark_comparison.tex").write_text(layout)
+    rows.extend([r"\bottomrule\end{longtable}", r"\endgroup"])
+    (tables / "all_benchmark_scores.tex").write_text("\n".join(rows) + "\n")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=HERE / "data/benchmark")
+    parser.add_argument("--output", type=Path, default=HERE)
+    args = parser.parse_args()
+    write_outputs(args.output, *score(args.data))

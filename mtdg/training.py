@@ -58,6 +58,13 @@ def train_step(model, optimizer, batch, target, epoch):
     return loss
 
 
+class PaperDropout(nn.Dropout):
+    """Replay the original dropout mask, which included one unused trailing column."""
+    def forward(self, values):
+        padded = nn.functional.pad(values, (0, 1))
+        return super().forward(padded)[..., :-1]
+
+
 def fit(d, c, init, fixed=None, maxepochs=2000, patience=350):
     """Train with validation raw MSE checkpoints every 25 epochs."""
     if int(d['ntrain']) < 1:
@@ -66,11 +73,14 @@ def fit(d, c, init, fixed=None, maxepochs=2000, patience=350):
         raise ValueError('Validation MSE selection requires validation mutants')
     torch.manual_seed(init)
     rng = np.random.default_rng(init + 1000)
-    latent_dim = int(d['latents'].shape[-1])
-    if 'latent_dim' in c and int(c['latent_dim']) != latent_dim:
-        raise ValueError(f"Config latent_dim={c['latent_dim']} does not match data width {latent_dim}")
-    config = dict(c, latent_dim=latent_dim)
-    model = MomentPredictor(config, d['source_t'])
+    model = MomentPredictor(c, d['source_t'])
+    model.token[0] = PaperDropout(c['dropout'])
+    # Start each published refit from its original weights and dropout RNG state.
+    initial = Path(__file__).resolve().parents[1] / 'data/initialization' / f"w{c['width']}-s{init}.npz"
+    with np.load(initial) as saved:
+        params = {name: torch.from_numpy(saved[name]) for name, _ in model.named_parameters()}
+        model.load_state_dict(dict(params, source_t=d['source_t']))
+        torch.set_rng_state(torch.from_numpy(saved['rng']))
     opt = torch.optim.AdamW(model.parameters(), lr=c['lr'], weight_decay=c['weight_decay'])
     best, best_epoch, best_state, history = float('inf'), 0, None, []
     epochs = int(maxepochs if fixed is None else fixed)

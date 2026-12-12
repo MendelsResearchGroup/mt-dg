@@ -674,15 +674,7 @@
       "lr": 0.004,
       "weight_decay": 0.05,
       "width": 32,
-      "latent_dim": 8,
-      "energy_mode": null,
-      "summary_dim": 1,
-      "summary_position": "before",
-      "readout": "attention",
-      "temperature_center": 430.0,
-      "temperature_scale": 57.445626465380286,
-      "use_summary_descriptors": false,
-      "hlda_guided": false
+      "latent_dim": 8
     },
     {
       "width": 128,
@@ -690,15 +682,7 @@
       "lr": 0.002,
       "weight_decay": 0.05,
       "frames": 128,
-      "latent_dim": 8,
-      "energy_mode": null,
-      "summary_dim": 1,
-      "summary_position": "before",
-      "readout": "attention",
-      "temperature_center": 430.0,
-      "temperature_scale": 57.445626465380286,
-      "use_summary_descriptors": false,
-      "hlda_guided": false
+      "latent_dim": 8
     },
     {
       "width": 16,
@@ -706,15 +690,7 @@
       "lr": 0.0002,
       "weight_decay": 0.001,
       "frames": 512,
-      "latent_dim": 8,
-      "energy_mode": null,
-      "summary_dim": 1,
-      "summary_position": "before",
-      "readout": "attention",
-      "temperature_center": 430.0,
-      "temperature_scale": 57.445626465380286,
-      "use_summary_descriptors": false,
-      "hlda_guided": false
+      "latent_dim": 8
     },
     {
       "dropout": 0.35,
@@ -722,15 +698,7 @@
       "lr": 0.004,
       "weight_decay": 0.05,
       "width": 32,
-      "latent_dim": 8,
-      "energy_mode": null,
-      "summary_dim": 1,
-      "summary_position": "before",
-      "readout": "attention",
-      "temperature_center": 430.0,
-      "temperature_scale": 57.445626465380286,
-      "use_summary_descriptors": false,
-      "hlda_guided": false
+      "latent_dim": 8
     },
     {
       "width": 128,
@@ -738,15 +706,7 @@
       "lr": 0.002,
       "weight_decay": 0.05,
       "frames": 128,
-      "latent_dim": 8,
-      "energy_mode": null,
-      "summary_dim": 1,
-      "summary_position": "before",
-      "readout": "attention",
-      "temperature_center": 430.0,
-      "temperature_scale": 57.445626465380286,
-      "use_summary_descriptors": false,
-      "hlda_guided": false
+      "latent_dim": 8
     },
     {
       "dropout": 0.35,
@@ -754,15 +714,7 @@
       "lr": 0.004,
       "weight_decay": 0.05,
       "width": 32,
-      "latent_dim": 8,
-      "energy_mode": null,
-      "summary_dim": 1,
-      "summary_position": "before",
-      "readout": "attention",
-      "temperature_center": 430.0,
-      "temperature_scale": 57.445626465380286,
-      "use_summary_descriptors": false,
-      "hlda_guided": false
+      "latent_dim": 8
     },
     {
       "width": 32,
@@ -770,15 +722,7 @@
       "lr": 0.0008,
       "weight_decay": 0.001,
       "frames": 128,
-      "latent_dim": 8,
-      "energy_mode": null,
-      "summary_dim": 1,
-      "summary_position": "before",
-      "readout": "attention",
-      "temperature_center": 430.0,
-      "temperature_scale": 57.445626465380286,
-      "use_summary_descriptors": false,
-      "hlda_guided": false
+      "latent_dim": 8
     },
     {
       "dropout": 0.35,
@@ -786,15 +730,7 @@
       "lr": 0.002,
       "weight_decay": 0.05,
       "width": 16,
-      "latent_dim": 8,
-      "energy_mode": null,
-      "summary_dim": 1,
-      "summary_position": "before",
-      "readout": "attention",
-      "temperature_center": 430.0,
-      "temperature_scale": 57.445626465380286,
-      "use_summary_descriptors": false,
-      "hlda_guided": false
+      "latent_dim": 8
     }
   ],
   "seed_pairs": [

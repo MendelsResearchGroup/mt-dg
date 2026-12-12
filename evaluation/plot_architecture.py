@@ -129,6 +129,7 @@ def draw():
     fig.subplots_adjust(left=.01, right=.99, bottom=.01, top=.99, hspace=.14)
     fig.savefig(ROOT/'figures/architecture.pdf', bbox_inches='tight', facecolor='white')
     plt.close(fig)
+    return fig
 
 
 if __name__ == '__main__':

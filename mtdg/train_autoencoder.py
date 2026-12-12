@@ -77,6 +77,7 @@ def train_ae(bank, ntrain, seed, path, latent_dim, fixed=None, maxepochs=3000):
         x = torch.tensor((values - scaling['mean']) / scaling['scale'])
         target = torch.tensor(values)
         model.train()
+        training_loss_sum = 0.0
         for ids in torch.tensor(order_rng.permutation(len(x))).split(1024):
             reconstructed = model(x[ids]) * sd + mu
             loss = (((reconstructed - target[ids]) / loss_scale).square()
@@ -87,6 +88,7 @@ def train_ae(bank, ntrain, seed, path, latent_dim, fixed=None, maxepochs=3000):
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 10.)
             opt.step()
+            training_loss_sum += loss.item() * len(ids)
 
         if fixed is None and (epoch == 1 or epoch % 10 == 0 or epoch == epochs):
             model.eval()
@@ -101,7 +103,8 @@ def train_ae(bank, ntrain, seed, path, latent_dim, fixed=None, maxepochs=3000):
             if not np.isfinite(score):
                 raise FloatingPointError(f'Non-finite AE validation MSE at epoch {epoch}')
             scheduler.step(score)
-            history.append(dict(epoch=epoch, reconstruction_mse=score))
+            history.append(dict(epoch=epoch, reconstruction_mse=score,
+                                training_mse=training_loss_sum / len(x)))
             if score < best - 1e-6:
                 best, best_epoch = score, epoch
                 best_state = copy.deepcopy(model.state_dict())

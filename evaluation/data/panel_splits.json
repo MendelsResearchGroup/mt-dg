@@ -1,0 +1,3455 @@
+{
+  "panel_0_random": {
+    "train": [
+      "D2M",
+      "D2N",
+      "T5Y",
+      "T7D",
+      "T7R",
+      "Y0R"
+    ],
+    "validation": [
+      "T7V",
+      "E4G"
+    ],
+    "refit": [
+      "D2M",
+      "D2N",
+      "E4G",
+      "T5Y",
+      "T7D",
+      "T7R",
+      "T7V",
+      "Y0R"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4R",
+      "P3M",
+      "P3R",
+      "T5G",
+      "T5R",
+      "T7G",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y9A",
+      "Y9E",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_0_site_balanced": {
+    "train": [
+      "D2M",
+      "D2N",
+      "P3D",
+      "T5Y",
+      "Y0R",
+      "Y9G"
+    ],
+    "validation": [
+      "E4G",
+      "T7R"
+    ],
+    "refit": [
+      "D2M",
+      "D2N",
+      "E4G",
+      "P3D",
+      "T5Y",
+      "T7R",
+      "Y0R",
+      "Y9G"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4R",
+      "P3M",
+      "P3R",
+      "T5G",
+      "T5R",
+      "T7G",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y9A",
+      "Y9E",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_0_site_representative": {
+    "train": [
+      "D2A",
+      "E4Y",
+      "P3C",
+      "T5D",
+      "Y0A",
+      "Y9K"
+    ],
+    "validation": [
+      "T7Q",
+      "D2K"
+    ],
+    "refit": [
+      "D2A",
+      "D2K",
+      "E4Y",
+      "P3C",
+      "T5D",
+      "T7Q",
+      "Y0A",
+      "Y9K"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4R",
+      "P3M",
+      "P3R",
+      "T5G",
+      "T5R",
+      "T7G",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y9A",
+      "Y9E",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_1_random": {
+    "train": [
+      "D2C",
+      "D2N",
+      "D2R",
+      "P3R",
+      "T5D",
+      "T7Q"
+    ],
+    "validation": [
+      "T7V",
+      "Y9R"
+    ],
+    "refit": [
+      "D2C",
+      "D2N",
+      "D2R",
+      "P3R",
+      "T5D",
+      "T7Q",
+      "T7V",
+      "Y9R"
+    ],
+    "test": [
+      "D2A",
+      "D2K",
+      "D2M",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "E4R",
+      "P3D",
+      "P3M",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9Q",
+      "Y9V"
+    ]
+  },
+  "panel_1_site_balanced": {
+    "train": [
+      "D2C",
+      "E4Y",
+      "P3R",
+      "T5D",
+      "T7Q",
+      "Y0Q"
+    ],
+    "validation": [
+      "T7V",
+      "Y9R"
+    ],
+    "refit": [
+      "D2C",
+      "E4Y",
+      "P3R",
+      "T5D",
+      "T7Q",
+      "T7V",
+      "Y0Q",
+      "Y9R"
+    ],
+    "test": [
+      "D2A",
+      "D2K",
+      "D2M",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "E4R",
+      "P3D",
+      "P3M",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9Q",
+      "Y9V"
+    ]
+  },
+  "panel_1_site_representative": {
+    "train": [
+      "D2E",
+      "E4Y",
+      "P3C",
+      "T5G",
+      "T7Q",
+      "T7R"
+    ],
+    "validation": [
+      "Y9K",
+      "Y0A"
+    ],
+    "refit": [
+      "D2E",
+      "E4Y",
+      "P3C",
+      "T5G",
+      "T7Q",
+      "T7R",
+      "Y0A",
+      "Y9K"
+    ],
+    "test": [
+      "D2A",
+      "D2K",
+      "D2M",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "E4R",
+      "P3D",
+      "P3M",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9Q",
+      "Y9V"
+    ]
+  },
+  "panel_2_random": {
+    "train": [
+      "E4Y",
+      "T7R",
+      "T7V",
+      "Y9E",
+      "Y9K",
+      "Y9R"
+    ],
+    "validation": [
+      "D2K",
+      "D2Y"
+    ],
+    "refit": [
+      "D2K",
+      "D2Y",
+      "E4Y",
+      "T7R",
+      "T7V",
+      "Y9E",
+      "Y9K",
+      "Y9R"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2M",
+      "D2N",
+      "D2R",
+      "E4A",
+      "E4G",
+      "E4R",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5D",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9A",
+      "Y9G",
+      "Y9Q",
+      "Y9V"
+    ]
+  },
+  "panel_2_site_balanced": {
+    "train": [
+      "D2Y",
+      "E4Y",
+      "T5G",
+      "T7R",
+      "Y0Q",
+      "Y9E"
+    ],
+    "validation": [
+      "D2K",
+      "P3C"
+    ],
+    "refit": [
+      "D2K",
+      "D2Y",
+      "E4Y",
+      "P3C",
+      "T5G",
+      "T7R",
+      "Y0Q",
+      "Y9E"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2M",
+      "D2N",
+      "D2R",
+      "E4A",
+      "E4G",
+      "E4R",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5D",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9A",
+      "Y9G",
+      "Y9Q",
+      "Y9V"
+    ]
+  },
+  "panel_2_site_representative": {
+    "train": [
+      "D2A",
+      "E4Y",
+      "T5G",
+      "T7Q",
+      "Y0A",
+      "Y9K"
+    ],
+    "validation": [
+      "D2K",
+      "P3C"
+    ],
+    "refit": [
+      "D2A",
+      "D2K",
+      "E4Y",
+      "P3C",
+      "T5G",
+      "T7Q",
+      "Y0A",
+      "Y9K"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2M",
+      "D2N",
+      "D2R",
+      "E4A",
+      "E4G",
+      "E4R",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5D",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9A",
+      "Y9G",
+      "Y9Q",
+      "Y9V"
+    ]
+  },
+  "panel_3_random": {
+    "train": [
+      "E4A",
+      "T5G",
+      "T7D",
+      "T7G",
+      "Y0R",
+      "Y9A"
+    ],
+    "validation": [
+      "T7Y",
+      "E4R"
+    ],
+    "refit": [
+      "E4A",
+      "E4R",
+      "T5G",
+      "T7D",
+      "T7G",
+      "T7Y",
+      "Y0R",
+      "Y9A"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2M",
+      "D2N",
+      "E4G",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5R",
+      "T5Y",
+      "T7R",
+      "T7V",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y9E",
+      "Y9G",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_3_site_balanced": {
+    "train": [
+      "D2R",
+      "D2Y",
+      "P3C",
+      "T5G",
+      "Y0R",
+      "Y9A"
+    ],
+    "validation": [
+      "T7Y",
+      "E4R"
+    ],
+    "refit": [
+      "D2R",
+      "D2Y",
+      "E4R",
+      "P3C",
+      "T5G",
+      "T7Y",
+      "Y0R",
+      "Y9A"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2M",
+      "D2N",
+      "E4G",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5R",
+      "T5Y",
+      "T7R",
+      "T7V",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y9E",
+      "Y9G",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_3_site_representative": {
+    "train": [
+      "D2K",
+      "E4Y",
+      "P3C",
+      "T7Q",
+      "Y0A",
+      "Y9K"
+    ],
+    "validation": [
+      "T5D",
+      "D2A"
+    ],
+    "refit": [
+      "D2A",
+      "D2K",
+      "E4Y",
+      "P3C",
+      "T5D",
+      "T7Q",
+      "Y0A",
+      "Y9K"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2M",
+      "D2N",
+      "E4G",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5R",
+      "T5Y",
+      "T7R",
+      "T7V",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y9E",
+      "Y9G",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_4_random": {
+    "train": [
+      "E4R",
+      "E4Y",
+      "Y0R",
+      "Y9G",
+      "Y9K",
+      "Y9R"
+    ],
+    "validation": [
+      "T7Q",
+      "T7Y"
+    ],
+    "refit": [
+      "E4R",
+      "E4Y",
+      "T7Q",
+      "T7Y",
+      "Y0R",
+      "Y9G",
+      "Y9K",
+      "Y9R"
+    ],
+    "test": [
+      "D2E",
+      "D2M",
+      "D2N",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "P3C",
+      "P3D",
+      "P3R",
+      "T5G",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y9E",
+      "Y9Q",
+      "Y9V"
+    ]
+  },
+  "panel_4_site_balanced": {
+    "train": [
+      "D2C",
+      "D2R",
+      "E4R",
+      "T5R",
+      "Y0R",
+      "Y9K"
+    ],
+    "validation": [
+      "P3M",
+      "T7Y"
+    ],
+    "refit": [
+      "D2C",
+      "D2R",
+      "E4R",
+      "P3M",
+      "T5R",
+      "T7Y",
+      "Y0R",
+      "Y9K"
+    ],
+    "test": [
+      "D2E",
+      "D2M",
+      "D2N",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "P3C",
+      "P3D",
+      "P3R",
+      "T5G",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y9E",
+      "Y9Q",
+      "Y9V"
+    ]
+  },
+  "panel_4_site_representative": {
+    "train": [
+      "D2A",
+      "D2K",
+      "E4Y",
+      "T5D",
+      "Y0A",
+      "Y9A"
+    ],
+    "validation": [
+      "P3M",
+      "T7Q"
+    ],
+    "refit": [
+      "D2A",
+      "D2K",
+      "E4Y",
+      "P3M",
+      "T5D",
+      "T7Q",
+      "Y0A",
+      "Y9A"
+    ],
+    "test": [
+      "D2E",
+      "D2M",
+      "D2N",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "P3C",
+      "P3D",
+      "P3R",
+      "T5G",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y9E",
+      "Y9Q",
+      "Y9V"
+    ]
+  },
+  "panel_5_random": {
+    "train": [
+      "E4Y",
+      "P3C",
+      "P3D",
+      "T5R",
+      "T7Y",
+      "Y9E"
+    ],
+    "validation": [
+      "P3M",
+      "Y9A"
+    ],
+    "refit": [
+      "E4Y",
+      "P3C",
+      "P3D",
+      "P3M",
+      "T5R",
+      "T7Y",
+      "Y9A",
+      "Y9E"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "P3R",
+      "T5D",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9G",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_5_site_balanced": {
+    "train": [
+      "D2K",
+      "E4A",
+      "E4Y",
+      "P3D",
+      "T5R",
+      "T7Y"
+    ],
+    "validation": [
+      "Y9A",
+      "Y0Q"
+    ],
+    "refit": [
+      "D2K",
+      "E4A",
+      "E4Y",
+      "P3D",
+      "T5R",
+      "T7Y",
+      "Y0Q",
+      "Y9A"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "P3R",
+      "T5D",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9G",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_5_site_representative": {
+    "train": [
+      "D2A",
+      "E4A",
+      "E4R",
+      "P3D",
+      "T7Q",
+      "Y0A"
+    ],
+    "validation": [
+      "T5G",
+      "Y9K"
+    ],
+    "refit": [
+      "D2A",
+      "E4A",
+      "E4R",
+      "P3D",
+      "T5G",
+      "T7Q",
+      "Y0A",
+      "Y9K"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "P3R",
+      "T5D",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9G",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_6_random": {
+    "train": [
+      "E4A",
+      "E4R",
+      "T5R",
+      "T7R",
+      "Y9A",
+      "Y9V"
+    ],
+    "validation": [
+      "T7D",
+      "E4Y"
+    ],
+    "refit": [
+      "E4A",
+      "E4R",
+      "E4Y",
+      "T5R",
+      "T7D",
+      "T7R",
+      "Y9A",
+      "Y9V"
+    ],
+    "test": [
+      "D2E",
+      "D2K",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5G",
+      "T5Y",
+      "T7G",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y0R",
+      "Y9E",
+      "Y9G",
+      "Y9Q",
+      "Y9R"
+    ]
+  },
+  "panel_6_site_balanced": {
+    "train": [
+      "D2C",
+      "E4R",
+      "T5R",
+      "T7R",
+      "Y0A",
+      "Y9A"
+    ],
+    "validation": [
+      "E4Y",
+      "P3C"
+    ],
+    "refit": [
+      "D2C",
+      "E4R",
+      "E4Y",
+      "P3C",
+      "T5R",
+      "T7R",
+      "Y0A",
+      "Y9A"
+    ],
+    "test": [
+      "D2E",
+      "D2K",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5G",
+      "T5Y",
+      "T7G",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y0R",
+      "Y9E",
+      "Y9G",
+      "Y9Q",
+      "Y9R"
+    ]
+  },
+  "panel_6_site_representative": {
+    "train": [
+      "E4A",
+      "E4Y",
+      "P3C",
+      "T7Q",
+      "Y0A",
+      "Y9K"
+    ],
+    "validation": [
+      "D2A",
+      "T5D"
+    ],
+    "refit": [
+      "D2A",
+      "E4A",
+      "E4Y",
+      "P3C",
+      "T5D",
+      "T7Q",
+      "Y0A",
+      "Y9K"
+    ],
+    "test": [
+      "D2E",
+      "D2K",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5G",
+      "T5Y",
+      "T7G",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y0R",
+      "Y9E",
+      "Y9G",
+      "Y9Q",
+      "Y9R"
+    ]
+  },
+  "panel_7_random": {
+    "train": [
+      "D2E",
+      "E4A",
+      "P3D",
+      "T5G",
+      "Y0A",
+      "Y9Q"
+    ],
+    "validation": [
+      "E4R",
+      "D2N"
+    ],
+    "refit": [
+      "D2E",
+      "D2N",
+      "E4A",
+      "E4R",
+      "P3D",
+      "T5G",
+      "Y0A",
+      "Y9Q"
+    ],
+    "test": [
+      "D2C",
+      "D2K",
+      "D2M",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "E4Y",
+      "P3C",
+      "P3M",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_7_site_balanced": {
+    "train": [
+      "D2E",
+      "E4A",
+      "P3D",
+      "T5G",
+      "T7Q",
+      "Y9Q"
+    ],
+    "validation": [
+      "D2N",
+      "Y0A"
+    ],
+    "refit": [
+      "D2E",
+      "D2N",
+      "E4A",
+      "P3D",
+      "T5G",
+      "T7Q",
+      "Y0A",
+      "Y9Q"
+    ],
+    "test": [
+      "D2C",
+      "D2K",
+      "D2M",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "E4Y",
+      "P3C",
+      "P3M",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_7_site_representative": {
+    "train": [
+      "D2A",
+      "D2E",
+      "P3R",
+      "T5D",
+      "T7Q",
+      "Y0Q"
+    ],
+    "validation": [
+      "Y9K",
+      "E4R"
+    ],
+    "refit": [
+      "D2A",
+      "D2E",
+      "E4R",
+      "P3R",
+      "T5D",
+      "T7Q",
+      "Y0Q",
+      "Y9K"
+    ],
+    "test": [
+      "D2C",
+      "D2K",
+      "D2M",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "E4Y",
+      "P3C",
+      "P3M",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_8_random": {
+    "train": [
+      "E4A",
+      "P3C",
+      "P3D",
+      "T5Y",
+      "Y0A",
+      "Y9E"
+    ],
+    "validation": [
+      "Y9A",
+      "E4Y"
+    ],
+    "refit": [
+      "E4A",
+      "E4Y",
+      "P3C",
+      "P3D",
+      "T5Y",
+      "Y0A",
+      "Y9A",
+      "Y9E"
+    ],
+    "test": [
+      "D2C",
+      "D2K",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "E4R",
+      "P3M",
+      "P3R",
+      "T5D",
+      "T5R",
+      "T7D",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y0R",
+      "Y9G",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_8_site_balanced": {
+    "train": [
+      "D2E",
+      "P3D",
+      "T5Y",
+      "T7G",
+      "Y0A",
+      "Y9E"
+    ],
+    "validation": [
+      "Y9A",
+      "E4Y"
+    ],
+    "refit": [
+      "D2E",
+      "E4Y",
+      "P3D",
+      "T5Y",
+      "T7G",
+      "Y0A",
+      "Y9A",
+      "Y9E"
+    ],
+    "test": [
+      "D2C",
+      "D2K",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "E4R",
+      "P3M",
+      "P3R",
+      "T5D",
+      "T5R",
+      "T7D",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y0R",
+      "Y9G",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_8_site_representative": {
+    "train": [
+      "D2A",
+      "P3C",
+      "T5G",
+      "T7Q",
+      "Y0A",
+      "Y9K"
+    ],
+    "validation": [
+      "Y9A",
+      "E4Y"
+    ],
+    "refit": [
+      "D2A",
+      "E4Y",
+      "P3C",
+      "T5G",
+      "T7Q",
+      "Y0A",
+      "Y9A",
+      "Y9K"
+    ],
+    "test": [
+      "D2C",
+      "D2K",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "E4R",
+      "P3M",
+      "P3R",
+      "T5D",
+      "T5R",
+      "T7D",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y0R",
+      "Y9G",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_9_random": {
+    "train": [
+      "D2R",
+      "D2Y",
+      "E4Y",
+      "Y0Q",
+      "Y9R",
+      "Y9V"
+    ],
+    "validation": [
+      "Y9A",
+      "P3C"
+    ],
+    "refit": [
+      "D2R",
+      "D2Y",
+      "E4Y",
+      "P3C",
+      "Y0Q",
+      "Y9A",
+      "Y9R",
+      "Y9V"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2M",
+      "D2N",
+      "E4A",
+      "E4G",
+      "E4R",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5D",
+      "T5R",
+      "T5Y",
+      "T7G",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9E",
+      "Y9G",
+      "Y9K",
+      "Y9Q"
+    ]
+  },
+  "panel_9_site_balanced": {
+    "train": [
+      "D2Y",
+      "E4Y",
+      "T5G",
+      "T7D",
+      "Y0Q",
+      "Y9R"
+    ],
+    "validation": [
+      "P3C",
+      "D2R"
+    ],
+    "refit": [
+      "D2R",
+      "D2Y",
+      "E4Y",
+      "P3C",
+      "T5G",
+      "T7D",
+      "Y0Q",
+      "Y9R"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2M",
+      "D2N",
+      "E4A",
+      "E4G",
+      "E4R",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5D",
+      "T5R",
+      "T5Y",
+      "T7G",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9E",
+      "Y9G",
+      "Y9K",
+      "Y9Q"
+    ]
+  },
+  "panel_9_site_representative": {
+    "train": [
+      "D2A",
+      "D2K",
+      "E4Y",
+      "T5G",
+      "T7Q",
+      "Y0A"
+    ],
+    "validation": [
+      "Y9A",
+      "P3C"
+    ],
+    "refit": [
+      "D2A",
+      "D2K",
+      "E4Y",
+      "P3C",
+      "T5G",
+      "T7Q",
+      "Y0A",
+      "Y9A"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2M",
+      "D2N",
+      "E4A",
+      "E4G",
+      "E4R",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5D",
+      "T5R",
+      "T5Y",
+      "T7G",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9E",
+      "Y9G",
+      "Y9K",
+      "Y9Q"
+    ]
+  },
+  "panel_10_random": {
+    "train": [
+      "D2M",
+      "D2Y",
+      "P3C",
+      "T7Q",
+      "Y9G",
+      "Y9K"
+    ],
+    "validation": [
+      "T5R",
+      "T7Y"
+    ],
+    "refit": [
+      "D2M",
+      "D2Y",
+      "P3C",
+      "T5R",
+      "T7Q",
+      "T7Y",
+      "Y9G",
+      "Y9K"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2K",
+      "D2N",
+      "D2R",
+      "E4G",
+      "P3D",
+      "P3R",
+      "T5D",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y0R",
+      "Y9E",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_10_site_balanced": {
+    "train": [
+      "D2M",
+      "E4A",
+      "E4Y",
+      "T7Q",
+      "Y0A",
+      "Y9G"
+    ],
+    "validation": [
+      "T5R",
+      "P3C"
+    ],
+    "refit": [
+      "D2M",
+      "E4A",
+      "E4Y",
+      "P3C",
+      "T5R",
+      "T7Q",
+      "Y0A",
+      "Y9G"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2K",
+      "D2N",
+      "D2R",
+      "E4G",
+      "P3D",
+      "P3R",
+      "T5D",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y0R",
+      "Y9E",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_10_site_representative": {
+    "train": [
+      "D2A",
+      "E4A",
+      "P3M",
+      "T7Q",
+      "Y0A",
+      "Y9A"
+    ],
+    "validation": [
+      "E4R",
+      "T5G"
+    ],
+    "refit": [
+      "D2A",
+      "E4A",
+      "E4R",
+      "P3M",
+      "T5G",
+      "T7Q",
+      "Y0A",
+      "Y9A"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2K",
+      "D2N",
+      "D2R",
+      "E4G",
+      "P3D",
+      "P3R",
+      "T5D",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y0R",
+      "Y9E",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_11_random": {
+    "train": [
+      "D2A",
+      "D2K",
+      "E4A",
+      "P3D",
+      "T7D",
+      "T7Y"
+    ],
+    "validation": [
+      "E4Y",
+      "Y9V"
+    ],
+    "refit": [
+      "D2A",
+      "D2K",
+      "E4A",
+      "E4Y",
+      "P3D",
+      "T7D",
+      "T7Y",
+      "Y9V"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "E4R",
+      "P3M",
+      "P3R",
+      "T5R",
+      "T5Y",
+      "T7G",
+      "T7R",
+      "T7V",
+      "WT",
+      "Y0Q",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9Q",
+      "Y9R"
+    ]
+  },
+  "panel_11_site_balanced": {
+    "train": [
+      "D2K",
+      "E4A",
+      "P3D",
+      "T5D",
+      "Y0E",
+      "Y0R"
+    ],
+    "validation": [
+      "Y9V",
+      "T7D"
+    ],
+    "refit": [
+      "D2K",
+      "E4A",
+      "P3D",
+      "T5D",
+      "T7D",
+      "Y0E",
+      "Y0R",
+      "Y9V"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "E4R",
+      "P3M",
+      "P3R",
+      "T5R",
+      "T5Y",
+      "T7G",
+      "T7R",
+      "T7V",
+      "WT",
+      "Y0Q",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9Q",
+      "Y9R"
+    ]
+  },
+  "panel_11_site_representative": {
+    "train": [
+      "D2A",
+      "P3C",
+      "T5G",
+      "T7Q",
+      "Y0R",
+      "Y9K"
+    ],
+    "validation": [
+      "E4Y",
+      "Y0A"
+    ],
+    "refit": [
+      "D2A",
+      "E4Y",
+      "P3C",
+      "T5G",
+      "T7Q",
+      "Y0A",
+      "Y0R",
+      "Y9K"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "E4R",
+      "P3M",
+      "P3R",
+      "T5R",
+      "T5Y",
+      "T7G",
+      "T7R",
+      "T7V",
+      "WT",
+      "Y0Q",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9Q",
+      "Y9R"
+    ]
+  },
+  "panel_12_random": {
+    "train": [
+      "D2C",
+      "P3C",
+      "T5Y",
+      "Y0A",
+      "Y9Q",
+      "Y9V"
+    ],
+    "validation": [
+      "D2N",
+      "Y9R"
+    ],
+    "refit": [
+      "D2C",
+      "D2N",
+      "P3C",
+      "T5Y",
+      "Y0A",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ],
+    "test": [
+      "D2E",
+      "D2M",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "E4R",
+      "P3D",
+      "P3R",
+      "T5D",
+      "T5R",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y0R",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9K"
+    ]
+  },
+  "panel_12_site_balanced": {
+    "train": [
+      "D2C",
+      "E4Y",
+      "P3C",
+      "T7Q",
+      "Y0A",
+      "Y9V"
+    ],
+    "validation": [
+      "D2N",
+      "T5Y"
+    ],
+    "refit": [
+      "D2C",
+      "D2N",
+      "E4Y",
+      "P3C",
+      "T5Y",
+      "T7Q",
+      "Y0A",
+      "Y9V"
+    ],
+    "test": [
+      "D2E",
+      "D2M",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "E4R",
+      "P3D",
+      "P3R",
+      "T5D",
+      "T5R",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y0R",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9K"
+    ]
+  },
+  "panel_12_site_representative": {
+    "train": [
+      "D2K",
+      "E4Y",
+      "T5G",
+      "T7Q",
+      "Y0A",
+      "Y9V"
+    ],
+    "validation": [
+      "P3M",
+      "D2A"
+    ],
+    "refit": [
+      "D2A",
+      "D2K",
+      "E4Y",
+      "P3M",
+      "T5G",
+      "T7Q",
+      "Y0A",
+      "Y9V"
+    ],
+    "test": [
+      "D2E",
+      "D2M",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "E4R",
+      "P3D",
+      "P3R",
+      "T5D",
+      "T5R",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y0R",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9K"
+    ]
+  },
+  "panel_13_random": {
+    "train": [
+      "D2Y",
+      "E4A",
+      "Y0A",
+      "Y0Q",
+      "Y9E",
+      "Y9K"
+    ],
+    "validation": [
+      "Y0E",
+      "T7V"
+    ],
+    "refit": [
+      "D2Y",
+      "E4A",
+      "T7V",
+      "Y0A",
+      "Y0E",
+      "Y0Q",
+      "Y9E",
+      "Y9K"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2K",
+      "D2M",
+      "D2N",
+      "D2R",
+      "E4G",
+      "E4Y",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5G",
+      "T5R",
+      "T7D",
+      "T7R",
+      "T7Y",
+      "WT",
+      "Y0R",
+      "Y9A",
+      "Y9G",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_13_site_balanced": {
+    "train": [
+      "D2Y",
+      "E4A",
+      "P3C",
+      "T7G",
+      "T7V",
+      "Y9K"
+    ],
+    "validation": [
+      "T5Y",
+      "Y0E"
+    ],
+    "refit": [
+      "D2Y",
+      "E4A",
+      "P3C",
+      "T5Y",
+      "T7G",
+      "T7V",
+      "Y0E",
+      "Y9K"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2K",
+      "D2M",
+      "D2N",
+      "D2R",
+      "E4G",
+      "E4Y",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5G",
+      "T5R",
+      "T7D",
+      "T7R",
+      "T7Y",
+      "WT",
+      "Y0R",
+      "Y9A",
+      "Y9G",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_13_site_representative": {
+    "train": [
+      "P3C",
+      "T5D",
+      "T7G",
+      "T7Q",
+      "Y0A",
+      "Y9K"
+    ],
+    "validation": [
+      "E4R",
+      "D2A"
+    ],
+    "refit": [
+      "D2A",
+      "E4R",
+      "P3C",
+      "T5D",
+      "T7G",
+      "T7Q",
+      "Y0A",
+      "Y9K"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2K",
+      "D2M",
+      "D2N",
+      "D2R",
+      "E4G",
+      "E4Y",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5G",
+      "T5R",
+      "T7D",
+      "T7R",
+      "T7Y",
+      "WT",
+      "Y0R",
+      "Y9A",
+      "Y9G",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_14_random": {
+    "train": [
+      "D2C",
+      "D2M",
+      "P3C",
+      "T5D",
+      "Y0Q",
+      "Y9V"
+    ],
+    "validation": [
+      "Y9E",
+      "T7R"
+    ],
+    "refit": [
+      "D2C",
+      "D2M",
+      "P3C",
+      "T5D",
+      "T7R",
+      "Y0Q",
+      "Y9E",
+      "Y9V"
+    ],
+    "test": [
+      "D2A",
+      "D2E",
+      "D2K",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4Y",
+      "P3M",
+      "P3R",
+      "T7D",
+      "T7G",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9A",
+      "Y9G",
+      "Y9Q",
+      "Y9R"
+    ]
+  },
+  "panel_14_site_balanced": {
+    "train": [
+      "D2C",
+      "E4G",
+      "P3C",
+      "T5D",
+      "T7R",
+      "Y0Q"
+    ],
+    "validation": [
+      "T5G",
+      "Y9E"
+    ],
+    "refit": [
+      "D2C",
+      "E4G",
+      "P3C",
+      "T5D",
+      "T5G",
+      "T7R",
+      "Y0Q",
+      "Y9E"
+    ],
+    "test": [
+      "D2A",
+      "D2E",
+      "D2K",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4Y",
+      "P3M",
+      "P3R",
+      "T7D",
+      "T7G",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9A",
+      "Y9G",
+      "Y9Q",
+      "Y9R"
+    ]
+  },
+  "panel_14_site_representative": {
+    "train": [
+      "D2M",
+      "E4R",
+      "P3D",
+      "T5R",
+      "T5Y",
+      "Y9K"
+    ],
+    "validation": [
+      "T7Q",
+      "Y0A"
+    ],
+    "refit": [
+      "D2M",
+      "E4R",
+      "P3D",
+      "T5R",
+      "T5Y",
+      "T7Q",
+      "Y0A",
+      "Y9K"
+    ],
+    "test": [
+      "D2A",
+      "D2E",
+      "D2K",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4Y",
+      "P3M",
+      "P3R",
+      "T7D",
+      "T7G",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9A",
+      "Y9G",
+      "Y9Q",
+      "Y9R"
+    ]
+  },
+  "panel_15_random": {
+    "train": [
+      "E4R",
+      "P3D",
+      "T7G",
+      "T7R",
+      "Y0A",
+      "Y0R"
+    ],
+    "validation": [
+      "Y9A",
+      "T7Q"
+    ],
+    "refit": [
+      "E4R",
+      "P3D",
+      "T7G",
+      "T7Q",
+      "T7R",
+      "Y0A",
+      "Y0R",
+      "Y9A"
+    ],
+    "test": [
+      "D2A",
+      "D2C",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "P3M",
+      "P3R",
+      "T5G",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y9E",
+      "Y9G",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_15_site_balanced": {
+    "train": [
+      "D2K",
+      "E4R",
+      "P3D",
+      "T7G",
+      "Y0A",
+      "Y0R"
+    ],
+    "validation": [
+      "Y9A",
+      "T5D"
+    ],
+    "refit": [
+      "D2K",
+      "E4R",
+      "P3D",
+      "T5D",
+      "T7G",
+      "Y0A",
+      "Y0R",
+      "Y9A"
+    ],
+    "test": [
+      "D2A",
+      "D2C",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "P3M",
+      "P3R",
+      "T5G",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y9E",
+      "Y9G",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_15_site_representative": {
+    "train": [
+      "D2E",
+      "E4Y",
+      "P3C",
+      "T7Q",
+      "Y0E",
+      "Y9K"
+    ],
+    "validation": [
+      "T5D",
+      "Y0Q"
+    ],
+    "refit": [
+      "D2E",
+      "E4Y",
+      "P3C",
+      "T5D",
+      "T7Q",
+      "Y0E",
+      "Y0Q",
+      "Y9K"
+    ],
+    "test": [
+      "D2A",
+      "D2C",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "P3M",
+      "P3R",
+      "T5G",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y9E",
+      "Y9G",
+      "Y9Q",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_16_random": {
+    "train": [
+      "D2C",
+      "D2R",
+      "E4G",
+      "P3D",
+      "T5G",
+      "Y0R"
+    ],
+    "validation": [
+      "D2N",
+      "P3C"
+    ],
+    "refit": [
+      "D2C",
+      "D2N",
+      "D2R",
+      "E4G",
+      "P3C",
+      "P3D",
+      "T5G",
+      "Y0R"
+    ],
+    "test": [
+      "D2E",
+      "D2K",
+      "D2M",
+      "D2Y",
+      "E4A",
+      "E4R",
+      "P3M",
+      "P3R",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7R",
+      "WT",
+      "Y0A",
+      "Y0E",
+      "Y9A",
+      "Y9E",
+      "Y9K",
+      "Y9Q",
+      "Y9R"
+    ]
+  },
+  "panel_16_site_balanced": {
+    "train": [
+      "D2C",
+      "T5G",
+      "T7Q",
+      "T7V",
+      "Y0R",
+      "Y9G"
+    ],
+    "validation": [
+      "E4G",
+      "P3D"
+    ],
+    "refit": [
+      "D2C",
+      "E4G",
+      "P3D",
+      "T5G",
+      "T7Q",
+      "T7V",
+      "Y0R",
+      "Y9G"
+    ],
+    "test": [
+      "D2E",
+      "D2K",
+      "D2M",
+      "D2Y",
+      "E4A",
+      "E4R",
+      "P3M",
+      "P3R",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7R",
+      "WT",
+      "Y0A",
+      "Y0E",
+      "Y9A",
+      "Y9E",
+      "Y9K",
+      "Y9Q",
+      "Y9R"
+    ]
+  },
+  "panel_16_site_representative": {
+    "train": [
+      "D2A",
+      "P3C",
+      "T5D",
+      "T7G",
+      "Y0Q",
+      "Y9V"
+    ],
+    "validation": [
+      "T7Y",
+      "E4Y"
+    ],
+    "refit": [
+      "D2A",
+      "E4Y",
+      "P3C",
+      "T5D",
+      "T7G",
+      "T7Y",
+      "Y0Q",
+      "Y9V"
+    ],
+    "test": [
+      "D2E",
+      "D2K",
+      "D2M",
+      "D2Y",
+      "E4A",
+      "E4R",
+      "P3M",
+      "P3R",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7R",
+      "WT",
+      "Y0A",
+      "Y0E",
+      "Y9A",
+      "Y9E",
+      "Y9K",
+      "Y9Q",
+      "Y9R"
+    ]
+  },
+  "panel_17_random": {
+    "train": [
+      "D2M",
+      "P3M",
+      "T5R",
+      "T7G",
+      "Y0R",
+      "Y9V"
+    ],
+    "validation": [
+      "E4G",
+      "Y0E"
+    ],
+    "refit": [
+      "D2M",
+      "E4G",
+      "P3M",
+      "T5R",
+      "T7G",
+      "Y0E",
+      "Y0R",
+      "Y9V"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2K",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4R",
+      "P3D",
+      "P3R",
+      "T5D",
+      "T5Y",
+      "T7D",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0Q",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9K",
+      "Y9Q"
+    ]
+  },
+  "panel_17_site_balanced": {
+    "train": [
+      "D2M",
+      "P3M",
+      "T5R",
+      "T7G",
+      "T7R",
+      "Y9V"
+    ],
+    "validation": [
+      "E4G",
+      "Y0E"
+    ],
+    "refit": [
+      "D2M",
+      "E4G",
+      "P3M",
+      "T5R",
+      "T7G",
+      "T7R",
+      "Y0E",
+      "Y9V"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2K",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4R",
+      "P3D",
+      "P3R",
+      "T5D",
+      "T5Y",
+      "T7D",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0Q",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9K",
+      "Y9Q"
+    ]
+  },
+  "panel_17_site_representative": {
+    "train": [
+      "D2A",
+      "E4Y",
+      "P3C",
+      "T7R",
+      "Y0A",
+      "Y9R"
+    ],
+    "validation": [
+      "T5G",
+      "T7Q"
+    ],
+    "refit": [
+      "D2A",
+      "E4Y",
+      "P3C",
+      "T5G",
+      "T7Q",
+      "T7R",
+      "Y0A",
+      "Y9R"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2K",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4R",
+      "P3D",
+      "P3R",
+      "T5D",
+      "T5Y",
+      "T7D",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0Q",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9K",
+      "Y9Q"
+    ]
+  },
+  "panel_18_random": {
+    "train": [
+      "P3C",
+      "T7V",
+      "Y0Q",
+      "Y9E",
+      "Y9K",
+      "Y9R"
+    ],
+    "validation": [
+      "T5R",
+      "Y9Q"
+    ],
+    "refit": [
+      "P3C",
+      "T5R",
+      "T7V",
+      "Y0Q",
+      "Y9E",
+      "Y9K",
+      "Y9Q",
+      "Y9R"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2K",
+      "D2M",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "E4R",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5D",
+      "T5G",
+      "T7D",
+      "T7R",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9A",
+      "Y9G",
+      "Y9V"
+    ]
+  },
+  "panel_18_site_balanced": {
+    "train": [
+      "E4A",
+      "P3C",
+      "T7G",
+      "T7V",
+      "Y0Q",
+      "Y9Q"
+    ],
+    "validation": [
+      "T5R",
+      "D2N"
+    ],
+    "refit": [
+      "D2N",
+      "E4A",
+      "P3C",
+      "T5R",
+      "T7G",
+      "T7V",
+      "Y0Q",
+      "Y9Q"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2K",
+      "D2M",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "E4R",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5D",
+      "T5G",
+      "T7D",
+      "T7R",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9A",
+      "Y9G",
+      "Y9V"
+    ]
+  },
+  "panel_18_site_representative": {
+    "train": [
+      "P3C",
+      "T5Y",
+      "T7G",
+      "T7Q",
+      "Y0A",
+      "Y9K"
+    ],
+    "validation": [
+      "D2A",
+      "E4Y"
+    ],
+    "refit": [
+      "D2A",
+      "E4Y",
+      "P3C",
+      "T5Y",
+      "T7G",
+      "T7Q",
+      "Y0A",
+      "Y9K"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2K",
+      "D2M",
+      "D2R",
+      "D2Y",
+      "E4G",
+      "E4R",
+      "P3D",
+      "P3M",
+      "P3R",
+      "T5D",
+      "T5G",
+      "T7D",
+      "T7R",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9A",
+      "Y9G",
+      "Y9V"
+    ]
+  },
+  "panel_19_random": {
+    "train": [
+      "D2E",
+      "D2K",
+      "T5D",
+      "T7D",
+      "T7Q",
+      "Y9R"
+    ],
+    "validation": [
+      "Y0E",
+      "T7G"
+    ],
+    "refit": [
+      "D2E",
+      "D2K",
+      "T5D",
+      "T7D",
+      "T7G",
+      "T7Q",
+      "Y0E",
+      "Y9R"
+    ],
+    "test": [
+      "D2C",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "E4R",
+      "P3M",
+      "P3R",
+      "T5G",
+      "T5Y",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0Q",
+      "Y0R",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9K",
+      "Y9Q"
+    ]
+  },
+  "panel_19_site_balanced": {
+    "train": [
+      "D2K",
+      "E4Y",
+      "P3D",
+      "T5D",
+      "T7Q",
+      "Y9R"
+    ],
+    "validation": [
+      "Y0E",
+      "T7G"
+    ],
+    "refit": [
+      "D2K",
+      "E4Y",
+      "P3D",
+      "T5D",
+      "T7G",
+      "T7Q",
+      "Y0E",
+      "Y9R"
+    ],
+    "test": [
+      "D2C",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "E4R",
+      "P3M",
+      "P3R",
+      "T5G",
+      "T5Y",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0Q",
+      "Y0R",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9K",
+      "Y9Q"
+    ]
+  },
+  "panel_19_site_representative": {
+    "train": [
+      "D2A",
+      "E4Y",
+      "T5R",
+      "T7D",
+      "T7G",
+      "Y9V"
+    ],
+    "validation": [
+      "Y0A",
+      "P3C"
+    ],
+    "refit": [
+      "D2A",
+      "E4Y",
+      "P3C",
+      "T5R",
+      "T7D",
+      "T7G",
+      "Y0A",
+      "Y9V"
+    ],
+    "test": [
+      "D2C",
+      "D2M",
+      "D2N",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "E4R",
+      "P3M",
+      "P3R",
+      "T5G",
+      "T5Y",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0Q",
+      "Y0R",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9K",
+      "Y9Q"
+    ]
+  },
+  "panel_20_random": {
+    "train": [
+      "D2K",
+      "D2R",
+      "T5D",
+      "T5G",
+      "T7Q",
+      "Y9Q"
+    ],
+    "validation": [
+      "P3D",
+      "T7R"
+    ],
+    "refit": [
+      "D2K",
+      "D2R",
+      "P3D",
+      "T5D",
+      "T5G",
+      "T7Q",
+      "T7R",
+      "Y9Q"
+    ],
+    "test": [
+      "D2A",
+      "D2C",
+      "D2M",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "P3M",
+      "P3R",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0A",
+      "Y0E",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_20_site_balanced": {
+    "train": [
+      "D2K",
+      "D2R",
+      "T5G",
+      "T7Q",
+      "Y0R",
+      "Y9Q"
+    ],
+    "validation": [
+      "P3D",
+      "E4R"
+    ],
+    "refit": [
+      "D2K",
+      "D2R",
+      "E4R",
+      "P3D",
+      "T5G",
+      "T7Q",
+      "Y0R",
+      "Y9Q"
+    ],
+    "test": [
+      "D2A",
+      "D2C",
+      "D2M",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "P3M",
+      "P3R",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0A",
+      "Y0E",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_20_site_representative": {
+    "train": [
+      "D2E",
+      "E4Y",
+      "P3C",
+      "T5G",
+      "Y0Q",
+      "Y9K"
+    ],
+    "validation": [
+      "T7Q",
+      "D2N"
+    ],
+    "refit": [
+      "D2E",
+      "D2N",
+      "E4Y",
+      "P3C",
+      "T5G",
+      "T7Q",
+      "Y0Q",
+      "Y9K"
+    ],
+    "test": [
+      "D2A",
+      "D2C",
+      "D2M",
+      "D2Y",
+      "E4A",
+      "E4G",
+      "P3M",
+      "P3R",
+      "T5R",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0A",
+      "Y0E",
+      "Y9A",
+      "Y9E",
+      "Y9G",
+      "Y9R",
+      "Y9V"
+    ]
+  },
+  "panel_21_random": {
+    "train": [
+      "E4G",
+      "T7V",
+      "Y0Q",
+      "Y9A",
+      "Y9E",
+      "Y9Q"
+    ],
+    "validation": [
+      "T5Y",
+      "Y9R"
+    ],
+    "refit": [
+      "E4G",
+      "T5Y",
+      "T7V",
+      "Y0Q",
+      "Y9A",
+      "Y9E",
+      "Y9Q",
+      "Y9R"
+    ],
+    "test": [
+      "D2C",
+      "D2M",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4R",
+      "P3C",
+      "P3D",
+      "P3M",
+      "T5D",
+      "T5R",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9G",
+      "Y9V"
+    ]
+  },
+  "panel_21_site_balanced": {
+    "train": [
+      "D2N",
+      "E4G",
+      "P3R",
+      "T7V",
+      "Y0Q",
+      "Y9R"
+    ],
+    "validation": [
+      "T5Y",
+      "D2E"
+    ],
+    "refit": [
+      "D2E",
+      "D2N",
+      "E4G",
+      "P3R",
+      "T5Y",
+      "T7V",
+      "Y0Q",
+      "Y9R"
+    ],
+    "test": [
+      "D2C",
+      "D2M",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4R",
+      "P3C",
+      "P3D",
+      "P3M",
+      "T5D",
+      "T5R",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9G",
+      "Y9V"
+    ]
+  },
+  "panel_21_site_representative": {
+    "train": [
+      "D2A",
+      "D2K",
+      "P3R",
+      "T5G",
+      "Y0A",
+      "Y9K"
+    ],
+    "validation": [
+      "E4Y",
+      "T7Q"
+    ],
+    "refit": [
+      "D2A",
+      "D2K",
+      "E4Y",
+      "P3R",
+      "T5G",
+      "T7Q",
+      "Y0A",
+      "Y9K"
+    ],
+    "test": [
+      "D2C",
+      "D2M",
+      "D2R",
+      "D2Y",
+      "E4A",
+      "E4R",
+      "P3C",
+      "P3D",
+      "P3M",
+      "T5D",
+      "T5R",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0R",
+      "Y9G",
+      "Y9V"
+    ]
+  },
+  "panel_22_random": {
+    "train": [
+      "D2E",
+      "D2K",
+      "D2Y",
+      "P3C",
+      "P3D",
+      "T7D"
+    ],
+    "validation": [
+      "D2C",
+      "T7G"
+    ],
+    "refit": [
+      "D2C",
+      "D2E",
+      "D2K",
+      "D2Y",
+      "P3C",
+      "P3D",
+      "T7D",
+      "T7G"
+    ],
+    "test": [
+      "D2M",
+      "D2N",
+      "D2R",
+      "E4A",
+      "E4R",
+      "P3M",
+      "T5D",
+      "T5G",
+      "T5R",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y9E",
+      "Y9G",
+      "Y9K",
+      "Y9Q",
+      "Y9R"
+    ]
+  },
+  "panel_22_site_balanced": {
+    "train": [
+      "D2Y",
+      "E4G",
+      "P3D",
+      "T5Y",
+      "T7D",
+      "Y0R"
+    ],
+    "validation": [
+      "Y9A",
+      "T7G"
+    ],
+    "refit": [
+      "D2Y",
+      "E4G",
+      "P3D",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "Y0R",
+      "Y9A"
+    ],
+    "test": [
+      "D2M",
+      "D2N",
+      "D2R",
+      "E4A",
+      "E4R",
+      "P3M",
+      "T5D",
+      "T5G",
+      "T5R",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y9E",
+      "Y9G",
+      "Y9K",
+      "Y9Q",
+      "Y9R"
+    ]
+  },
+  "panel_22_site_representative": {
+    "train": [
+      "D2A",
+      "E4Y",
+      "P3R",
+      "T5Y",
+      "T7Q",
+      "Y9V"
+    ],
+    "validation": [
+      "Y0A",
+      "T7G"
+    ],
+    "refit": [
+      "D2A",
+      "E4Y",
+      "P3R",
+      "T5Y",
+      "T7G",
+      "T7Q",
+      "Y0A",
+      "Y9V"
+    ],
+    "test": [
+      "D2M",
+      "D2N",
+      "D2R",
+      "E4A",
+      "E4R",
+      "P3M",
+      "T5D",
+      "T5G",
+      "T5R",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y0Q",
+      "Y9E",
+      "Y9G",
+      "Y9K",
+      "Y9Q",
+      "Y9R"
+    ]
+  },
+  "panel_23_random": {
+    "train": [
+      "D2R",
+      "P3R",
+      "Y0Q",
+      "Y0R",
+      "Y9G",
+      "Y9K"
+    ],
+    "validation": [
+      "P3M",
+      "T7Q"
+    ],
+    "refit": [
+      "D2R",
+      "P3M",
+      "P3R",
+      "T7Q",
+      "Y0Q",
+      "Y0R",
+      "Y9G",
+      "Y9K"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2K",
+      "D2M",
+      "D2N",
+      "D2Y",
+      "E4A",
+      "E4R",
+      "P3D",
+      "T5G",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y9E",
+      "Y9Q",
+      "Y9R"
+    ]
+  },
+  "panel_23_site_balanced": {
+    "train": [
+      "D2R",
+      "E4G",
+      "T5R",
+      "Y0Q",
+      "Y9G",
+      "Y9K"
+    ],
+    "validation": [
+      "P3M",
+      "T7Q"
+    ],
+    "refit": [
+      "D2R",
+      "E4G",
+      "P3M",
+      "T5R",
+      "T7Q",
+      "Y0Q",
+      "Y9G",
+      "Y9K"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2K",
+      "D2M",
+      "D2N",
+      "D2Y",
+      "E4A",
+      "E4R",
+      "P3D",
+      "T5G",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y9E",
+      "Y9Q",
+      "Y9R"
+    ]
+  },
+  "panel_23_site_representative": {
+    "train": [
+      "E4Y",
+      "P3C",
+      "T5D",
+      "Y0A",
+      "Y9A",
+      "Y9V"
+    ],
+    "validation": [
+      "T7Q",
+      "D2A"
+    ],
+    "refit": [
+      "D2A",
+      "E4Y",
+      "P3C",
+      "T5D",
+      "T7Q",
+      "Y0A",
+      "Y9A",
+      "Y9V"
+    ],
+    "test": [
+      "D2C",
+      "D2E",
+      "D2K",
+      "D2M",
+      "D2N",
+      "D2Y",
+      "E4A",
+      "E4R",
+      "P3D",
+      "T5G",
+      "T5Y",
+      "T7D",
+      "T7G",
+      "T7R",
+      "T7V",
+      "T7Y",
+      "WT",
+      "Y0E",
+      "Y9E",
+      "Y9Q",
+      "Y9R"
+    ]
+  }
+}

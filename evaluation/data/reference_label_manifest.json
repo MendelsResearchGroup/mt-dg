@@ -1,0 +1,29 @@
+{
+  "policy": "grid_interpolation_v1",
+  "rule": "Piecewise-linear interpolation of DeltaG_vs_T.csv at every T; no global regression, endpoint override, nearest-temperature snapping, or extrapolation.",
+  "units": "kJ/mol",
+  "sign": "G_folded - G_unfolded",
+  "rows": 380,
+  "variants": 38,
+  "temperatures_K": [
+    340,
+    360,
+    380,
+    400,
+    420,
+    440,
+    460,
+    480,
+    500,
+    520
+  ],
+  "source_sha256": {
+    "/rg/mendels_prj/alexander.z/data/md_10ns/DeltaG_vs_T.csv": "d8e00fc6c7825d0024cfff2a43cce3be7a45400054b159e9c62603c1e1923363",
+    "/rg/mendels_prj/alexander.z/data/md_10ns/DeltaG_by_desired_temps.csv": "a036a07c5ac98693cdfb8914b1982e8b37131e63ec73661c8f638c402aa0add2"
+  },
+  "max_abs_change_kJ_mol": 0.6304443970675004,
+  "mean_abs_change_kJ_mol": 0.25575790138311355,
+  "scope": "Reference folding free energies used for the ten manuscript prediction targets. The original temperature grid is supplied in data/benchmark/reference_grid.csv.",
+  "limitation": "Original grid population-generation provenance and uncertainty remain unresolved.",
+  "labels_sha256": "af077d6e09a345ea539b47138d7c8b42637b3cd05d4f14105c41dc7976401387"
+}

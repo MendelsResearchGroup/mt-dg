@@ -1,0 +1,2253 @@
+{
+  "original_mdp_count": 380,
+  "original_settings": {
+    "integrator": {
+      "md": 380
+    },
+    "dt": {
+      "0.002": 380
+    },
+    "nsteps": {
+      "5000000": 380
+    },
+    "tcoupl": {
+      "V-rescale": 380
+    },
+    "tc-grps": {
+      "Protein Water_and_Ions": 380
+    },
+    "tau-t": {
+      "0.1   0.1": 380
+    },
+    "pcoupl": {
+      "unspecified": 380
+    },
+    "pbc": {
+      "xyz": 380
+    },
+    "constraints": {
+      "h-bonds": 380
+    },
+    "constraint-algorithm": {
+      "lincs": 380
+    },
+    "lincs-order": {
+      "4": 380
+    },
+    "lincs-iter": {
+      "1": 380
+    },
+    "coulombtype": {
+      "PME": 380
+    },
+    "rcoulomb": {
+      "1.0": 380
+    },
+    "rvdw": {
+      "1.0": 380
+    },
+    "pme-order": {
+      "4": 380
+    },
+    "fourierspacing": {
+      "0.125": 380
+    },
+    "dispcorr": {
+      "EnerPres": 380
+    },
+    "cutoff-scheme": {
+      "Verlet": 380
+    },
+    "nstlist": {
+      "10": 380
+    }
+  },
+  "original_log_summary": {
+    "gromacs": {
+      "2019.6": 760
+    },
+    "CPU": {
+      "AMD EPYC 9654 96-Core Processor": 760
+    },
+    "plumed": {
+      "2.10.0 (git: Unknown) compiled on May 18 2026 at 20:11:18": 760
+    }
+  },
+  "missing_logs": [],
+  "evidence": {
+    "original": {
+      "path": "/rg/mendels_prj/share/chignolin/10ns/runs/WT/340K/folded/folded.log",
+      "header_sha256": "b9b3e373ea0977607ae52b8050ae711acded0637465276a282163e8234487505",
+      "compiled": {
+        "integrator": "md",
+        "dt": "0.002",
+        "pcoupl": "No",
+        "tcoupl": "V-rescale",
+        "rlist": "1",
+        "rcoulomb": "1",
+        "rvdw": "1",
+        "vdw-type": "Cut-off",
+        "vdw-modifier": "Potential-shift",
+        "pme-order": "4",
+        "ewald-rtol": "1e-05",
+        "constraint-algorithm": "Lincs",
+        "lincs-order": "4",
+        "lincs-iter": "1"
+      },
+      "gromacs": "2019.6",
+      "CPU": "AMD EPYC 9654 96-Core Processor",
+      "plumed": "2.10.0 (git: Unknown) compiled on May 18 2026 at 20:11:18"
+    },
+    "replica340": {
+      "path": "/rg/mendels_prj/alexander.z/data/md_same_temperature_replicas_10ns/runs/WT/340K/folded/rep00/md.log",
+      "header_sha256": "33ad3dada8ce5fa17aea3d835e7b4ec40860d7785d9a8d97e17e1d0953966124",
+      "compiled": {
+        "integrator": "md",
+        "dt": "0.002",
+        "pcoupl": "No",
+        "tcoupl": "V-rescale",
+        "rlist": "1",
+        "rcoulomb": "1",
+        "rvdw": "1",
+        "vdw-type": "Cut-off",
+        "vdw-modifier": "Potential-shift",
+        "pme-order": "4",
+        "ewald-rtol": "1e-05",
+        "constraint-algorithm": "Lincs",
+        "lincs-order": "4",
+        "lincs-iter": "1"
+      },
+      "gromacs": "2020.6-plumed-2.8.0",
+      "CPU": "AMD EPYC 9654 96-Core Processor",
+      "plumed": "2.9.2 (git: Unknown) compiled on Sep  4 2024 at 12:23:39"
+    },
+    "replica520": {
+      "path": "/rg/mendels_prj/alexander.z/data/md_same_temperature_replicas_10ns/runs/WT/520K/unfolded/rep00/md.log",
+      "header_sha256": "5fa3bff95913283811cce782d06e88b96048e5c010b028c4d5fd0c1c1dd019c8",
+      "compiled": {
+        "integrator": "md",
+        "dt": "0.002",
+        "pcoupl": "No",
+        "tcoupl": "V-rescale",
+        "rlist": "1.002",
+        "rcoulomb": "1",
+        "rvdw": "1",
+        "vdw-type": "Cut-off",
+        "vdw-modifier": "Potential-shift",
+        "pme-order": "4",
+        "ewald-rtol": "1e-05",
+        "constraint-algorithm": "Lincs",
+        "lincs-order": "4",
+        "lincs-iter": "1"
+      },
+      "gromacs": "2020.6-plumed-2.8.0",
+      "CPU": "AMD EPYC 9654 96-Core Processor",
+      "plumed": "2.9.2 (git: Unknown) compiled on Sep  4 2024 at 12:23:39"
+    },
+    "nvt_input": {
+      "path": "/rg/mendels_prj/share/chignolin/10ns/runs/WT/340K/nvt.mdp",
+      "sha256": "b592d5a6a0f4a1ff7568a158bb7e17f9189484c29bf1d475ed61698b92c33cf3",
+      "settings": {
+        "title": "NVT Equilibration",
+        "define": "-DPOSRES",
+        "integrator": "md",
+        "dt": "0.002",
+        "nsteps": "50000",
+        "nstxout": "5000",
+        "nstvout": "0",
+        "nstenergy": "500",
+        "nstlog": "50000",
+        "nstxout-compressed": "500",
+        "compressed-x-grps": "Protein",
+        "continuation": "no",
+        "constraint-algorithm": "lincs",
+        "constraints": "h-bonds",
+        "lincs-iter": "1",
+        "lincs-order": "4",
+        "cutoff-scheme": "Verlet",
+        "ns-type": "grid",
+        "nstlist": "10",
+        "rcoulomb": "1.0",
+        "rvdw": "1.0",
+        "coulombtype": "PME",
+        "pme-order": "4",
+        "fourierspacing": "0.125",
+        "tcoupl": "V-rescale",
+        "tc-grps": "Protein Water_and_Ions",
+        "tau-t": "0.1   0.1",
+        "ref-t": "340 340",
+        "pcoupl": "no",
+        "compressibility": "4.5e-5",
+        "refcoord-scaling": "no",
+        "pbc": "xyz",
+        "dispcorr": "EnerPres",
+        "gen-vel": "yes",
+        "gen-seed": "-1",
+        "gen-temp": "340"
+      }
+    },
+    "npt_input": {
+      "path": "/rg/mendels_prj/share/chignolin/10ns/runs/WT/340K/npt.mdp",
+      "sha256": "f5a95444f8dfe57939b411da0363c572189e8955781eee802e5c5074c63c8928",
+      "settings": {
+        "title": "NPT equilibration",
+        "define": "-DPOSRES",
+        "integrator": "md",
+        "dt": "0.002",
+        "nsteps": "50000",
+        "nstxout": "5000",
+        "nstvout": "0",
+        "nstenergy": "500",
+        "nstlog": "50000",
+        "nstxout-compressed": "500",
+        "compressed-x-grps": "Protein",
+        "continuation": "yes",
+        "constraint-algorithm": "lincs",
+        "constraints": "h-bonds",
+        "lincs-iter": "1",
+        "lincs-order": "4",
+        "cutoff-scheme": "Verlet",
+        "ns-type": "grid",
+        "nstlist": "10",
+        "rcoulomb": "1.0",
+        "rvdw": "1.0",
+        "coulombtype": "PME",
+        "pme-order": "4",
+        "fourierspacing": "0.125",
+        "tcoupl": "V-rescale",
+        "tc-grps": "Protein Water_and_Ions",
+        "tau-t": "0.1 0.1",
+        "ref-t": "340 340",
+        "pcoupl": "Parrinello-Rahman",
+        "pcoupltype": "isotropic",
+        "tau-p": "2.0",
+        "ref-p": "1.0",
+        "compressibility": "4.5e-5",
+        "refcoord-scaling": "com",
+        "pbc": "xyz",
+        "dispcorr": "EnerPres",
+        "gen-vel": "no"
+      }
+    },
+    "md_input": {
+      "path": "/rg/mendels_prj/share/chignolin/10ns/runs/WT/340K/md.mdp",
+      "sha256": "25abfb496b35b223dbdbb6062968b51e0780afcb22584bcac41847b8be610780",
+      "settings": {
+        "title": "Production MD",
+        "integrator": "md",
+        "nsteps": "5000000",
+        "dt": "0.002",
+        "nstxout": "5000",
+        "nstvout": "0",
+        "nstenergy": "500",
+        "nstlog": "50000",
+        "nstxout-compressed": "500",
+        "compressed-x-grps": "Protein",
+        "continuation": "yes",
+        "constraint-algorithm": "lincs",
+        "constraints": "h-bonds",
+        "lincs-iter": "1",
+        "lincs-order": "4",
+        "cutoff-scheme": "Verlet",
+        "ns-type": "grid",
+        "nstlist": "10",
+        "rcoulomb": "1.0",
+        "rvdw": "1.0",
+        "coulombtype": "PME",
+        "pme-order": "4",
+        "fourierspacing": "0.125",
+        "tcoupl": "V-rescale",
+        "tc-grps": "Protein Water_and_Ions",
+        "tau-t": "0.1   0.1",
+        "ref-t": "340 340",
+        "compressibility": "4.5e-5",
+        "refcoord-scaling": "no",
+        "pbc": "xyz",
+        "dispcorr": "EnerPres",
+        "gen-vel": "no"
+      }
+    }
+  },
+  "software_environment": {
+    "inspection_date": "2026-11-01",
+    "python": "3.10.13",
+    "torch": "2.8.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.2",
+    "MDAnalysis": "2.9.0",
+    "pyedr": "0.8.0",
+    "matplotlib": "3.10.3"
+  },
+  "software_scope": "Current reproduction environment at the executable path used in campaign job scripts. GROMACS/PLUMED versions and MD CPU models come from archived run logs.",
+  "cpu_training_evidence": [
+    "artifacts/results/paper_broad_matched/code/job.sh",
+    "artifacts/results/paper_broad_matched/gpu_migration/cpu_return.json",
+    "artifacts/results/paper_consistent_learning_curves/code/job.sh"
+  ],
+  "preparation_settings_380_systems": {
+    "nvt": {
+      "dt": {
+        "0.002": 380
+      },
+      "nsteps": {
+        "50000": 380
+      },
+      "define": {
+        "-DPOSRES": 380
+      },
+      "pcoupl": {
+        "no": 380
+      },
+      "pcoupltype": {
+        "unspecified": 380
+      },
+      "tau-p": {
+        "unspecified": 380
+      },
+      "ref-p": {
+        "unspecified": 380
+      },
+      "compressibility": {
+        "4.5e-5": 380
+      }
+    },
+    "npt": {
+      "dt": {
+        "0.002": 380
+      },
+      "nsteps": {
+        "50000": 380
+      },
+      "define": {
+        "-DPOSRES": 380
+      },
+      "pcoupl": {
+        "Parrinello-Rahman": 380
+      },
+      "pcoupltype": {
+        "isotropic": 380
+      },
+      "tau-p": {
+        "2.0": 380
+      },
+      "ref-p": {
+        "1.0": 380
+      },
+      "compressibility": {
+        "4.5e-5": 380
+      }
+    }
+  },
+  "preparation_verified": {
+    "box": "dodecahedral",
+    "solute_padding_nm": 1.0,
+    "salt": "NaCl",
+    "salt_molar": 0.15,
+    "neutralization": true,
+    "folded_start": "After restrained NVT/NPT equilibration",
+    "unfolded_start": "Terminal end-to-end distance restraint preparation; restraint removed for production",
+    "restraint_target_nm": 2.5,
+    "checked_scripts": [
+      {
+        "mutant": "T5G",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5G",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5G",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5G",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5G",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5G",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5G",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5G",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5G",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5G",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5R",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5R",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5R",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5R",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5R",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5R",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5R",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5R",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5R",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5R",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7G",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7G",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7G",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7G",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7G",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7G",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7G",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7G",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7G",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7G",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "WT",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "WT",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "WT",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "WT",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "WT",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "WT",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "WT",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "WT",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "WT",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "WT",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0R",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0R",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0R",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0R",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0R",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0R",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0R",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0R",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0R",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0R",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2M",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2M",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2M",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2M",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2M",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2M",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2M",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2M",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2M",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2M",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7D",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7D",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7D",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7D",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7D",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7D",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7D",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7D",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7D",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7D",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0A",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0A",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0A",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0A",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0A",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0A",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0A",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0A",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0A",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0A",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9A",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9A",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9A",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9A",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9A",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9A",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9A",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9A",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9A",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9A",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9Q",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9Q",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9Q",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9Q",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9Q",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9Q",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9Q",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9Q",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9Q",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9Q",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2A",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2A",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2A",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2A",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2A",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2A",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2A",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2A",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2A",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2A",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2E",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2E",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2E",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2E",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2E",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2E",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2E",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2E",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2E",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2E",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2R",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2R",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2R",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2R",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2R",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2R",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2R",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2R",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2R",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2R",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9G",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9G",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9G",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9G",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9G",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9G",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9G",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9G",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9G",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9G",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9K",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9K",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9K",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9K",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9K",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9K",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9K",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9K",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9K",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9K",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2C",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2C",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2C",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2C",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2C",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2C",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2C",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2C",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2C",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2C",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4R",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4R",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4R",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4R",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4R",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4R",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4R",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4R",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4R",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4R",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3D",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3D",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3D",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3D",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3D",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3D",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3D",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3D",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3D",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3D",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0E",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0E",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0E",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0E",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0E",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0E",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0E",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0E",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0E",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0E",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9E",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9E",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9E",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9E",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9E",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9E",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9E",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9E",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9E",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9E",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2K",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2K",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2K",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2K",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2K",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2K",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2K",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2K",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2K",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2K",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4G",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4G",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4G",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4G",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4G",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4G",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4G",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4G",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4G",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4G",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3M",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3M",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3M",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3M",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3M",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3M",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3M",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3M",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3M",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3M",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5D",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5D",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5D",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5D",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5D",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5D",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5D",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5D",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5D",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5D",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9R",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9R",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9R",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9R",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9R",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9R",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9R",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9R",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9R",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9R",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4A",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4A",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4A",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4A",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4A",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4A",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4A",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4A",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4A",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4A",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3R",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3R",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3R",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3R",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3R",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3R",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3R",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3R",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3R",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3R",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7R",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7R",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7R",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7R",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7R",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7R",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7R",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7R",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7R",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7R",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0Q",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0Q",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0Q",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0Q",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0Q",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0Q",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0Q",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0Q",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0Q",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y0Q",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9V",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9V",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9V",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9V",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9V",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9V",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9V",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9V",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9V",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "Y9V",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4Y",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4Y",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4Y",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4Y",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4Y",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4Y",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4Y",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4Y",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4Y",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "E4Y",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3C",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3C",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3C",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3C",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3C",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3C",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3C",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3C",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3C",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "P3C",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5Y",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5Y",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5Y",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5Y",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5Y",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5Y",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5Y",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5Y",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5Y",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T5Y",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Y",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Y",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Y",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Y",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Y",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Y",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Y",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Y",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Y",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Y",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2N",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2N",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2N",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2N",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2N",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2N",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2N",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2N",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2N",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2N",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2Y",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2Y",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2Y",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2Y",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2Y",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2Y",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2Y",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2Y",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2Y",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "D2Y",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Q",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Q",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Q",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Q",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Q",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Q",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Q",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Q",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Q",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7Q",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7V",
+        "temperature": 340,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7V",
+        "temperature": 360,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7V",
+        "temperature": 380,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7V",
+        "temperature": 400,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7V",
+        "temperature": 420,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7V",
+        "temperature": 440,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7V",
+        "temperature": 460,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7V",
+        "temperature": 480,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7V",
+        "temperature": 500,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      },
+      {
+        "mutant": "T7V",
+        "temperature": 520,
+        "script_sha256": "65ad6ce3ae95b0c47ba5756fb0af160b0fb8e66254c2e92237c6174051c3b890"
+      }
+    ]
+  }
+}

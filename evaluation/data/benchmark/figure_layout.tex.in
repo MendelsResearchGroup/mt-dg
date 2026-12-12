@@ -1,0 +1,17 @@
+\begingroup
+\singlespacing
+\fontsize{11}{14}\selectfont
+\newcommand{\benchtarget}[1]{\multicolumn{2}{@{}l}{\textbf{#1}}\\[1pt]}
+\noindent
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+\toprule
+Method & MAE (kJ mol$^{-1}$)\\
+\midrule
+%ROWS_340_dG%
+\midrule
+%ROWS_340_ddG%
+\midrule
+%ROWS_300_ddG%
+\bottomrule
+\end{tabular*}\par
+\endgroup

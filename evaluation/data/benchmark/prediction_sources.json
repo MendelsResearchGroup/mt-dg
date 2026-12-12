@@ -1,0 +1,86 @@
+{
+  "340/dG/IFUM / fine-tuned": {
+    "file": "artifacts/results/ifum_published_340/predictions.npz",
+    "sha256": "ebfed0e0002653bfab7c83a7c30e7c111a6bebf2cb1cfe7859cf6653bb7a4467"
+  },
+  "340/dG/IFUM / fresh task network": {
+    "file": "artifacts/results/static_initialization_340/ifum/predictions.npz",
+    "sha256": "de37cc42caad78ac4353ca80a09a6a7cf7c48a8b35f1eb65100e2306e91062fa"
+  },
+  "340/dG/IFUM / validation-selected init.": {
+    "file": "artifacts/results/static_initialization_340/ifum/initialization_selected_predictions.npz",
+    "sha256": "7cffdc46c90242f08d0f9a03e5fb123f1f901683f99fc3bb09b6be226e416560"
+  },
+  "340/ddG/ThermoMPNN / fine-tuned": {
+    "file": "artifacts/results/thermompnn_known_wt_340/thermompnn/predictions.npz",
+    "sha256": "8118bb4a65993d8fb033dc7a470c12ece4284106a316af4e7356eda07d22ed25"
+  },
+  "340/ddG/ThermoMPNN / fresh task network": {
+    "file": "artifacts/results/static_initialization_340/thermompnn/predictions.npz",
+    "sha256": "3beb7be49eddee9a8f8a018df215e34db6d8a96097e40ebd1ef006185ee2d79f"
+  },
+  "340/ddG/ThermoMPNN / validation-selected init.": {
+    "file": "artifacts/results/static_initialization_340/thermompnn/initialization_selected_predictions.npz",
+    "sha256": "a76d8f2518ff1e5194f5c4791381c201f5f8dcc1e992fcf5d2e03d88e62e615f"
+  },
+  "340/dG/MT-dG": {
+    "file": "mt_dg_340_dG.npz",
+    "sha256": "ca30cf6e4bf4965865f68ebd4ca6b6ef90cdf3a4aa7be38ba5e57331e49cdf29"
+  },
+  "340/ddG/PROSTATA / notebook": {
+    "file": "artifacts/results/native_stability_340K/prostata_predictions.csv",
+    "sha256": "5c5db745ba775109d02f250ef06931335477fa1abbb1182253e355347fa28feb"
+  },
+  "340/ddG/RaSP / locally trained": {
+    "file": "artifacts/results/native_stability_340K/rasp_predictions.csv",
+    "sha256": "e993b93ab0c8bdc74a491214dbc1dab25ecf31c9d5331cd62ef33242b73d774c"
+  },
+  "340/ddG/PROSTATA / end-to-end": {
+    "file": "artifacts/results/prostata_end_to_end_20261112/340/selected_predictions.csv",
+    "sha256": "a9f50dd87d2bed1dd39a35ee3cfa433ce851a3d140298c8519d3792e7da21844"
+  },
+  "340/ddG/PROSTATA / fixed recipe": {
+    "file": "artifacts/results/prostata_end_to_end_20261112/340/paper_recipe_predictions.csv",
+    "sha256": "bbc8f4a2a8c83af21b005ec9542caf2850c1e35c047cb15dbde0b4062b0193d1"
+  },
+  "340/ddG/MT-dG": {
+    "file": "mt_dg_340_ddG.npz",
+    "sha256": "ecd6c332b7ee86a2e0837a1ad9c965a4bf4627156829c9827f58a4fd183af998"
+  },
+  "300/ddG/PROSTATA / notebook": {
+    "file": "artifacts/results/native_stability_300K/prostata_retrained.csv",
+    "sha256": "188309518df4268da500d487805ea945dd696ac5a4a2af159d039b8e3e9556a4"
+  },
+  "300/ddG/RaSP / locally trained": {
+    "file": "artifacts/results/native_stability_300K/rasp_retrained.csv",
+    "sha256": "5a643f5ee0461d8821f46069c30f34aacb162e4d45b4886daf9578b739ad3ad4"
+  },
+  "300/ddG/PROSTATA / end-to-end": {
+    "file": "artifacts/results/prostata_end_to_end_20261112/300/selected_predictions.csv",
+    "sha256": "c558f3ec0033072534196b23ac67a294f6df204f237e34e05caf1baef36e943b"
+  },
+  "300/ddG/PROSTATA / fixed recipe": {
+    "file": "artifacts/results/prostata_end_to_end_20261112/300/paper_recipe_predictions.csv",
+    "sha256": "2dcac7a52b3a34e218e0d99e30b0a21e595080bb8f90b8d144ca2d1b82e8e780"
+  },
+  "300/ddG/MT-dG": {
+    "file": "mt_dg_300_ddG.npz",
+    "sha256": "d5085d787b3b64167a3ff07ba4813b85a88826e2d40d84c5ef0897d5133cd39b"
+  },
+  "300/ddG/PROSTATA / released": {
+    "file": "artifacts/results/native_stability_300K/prostata_published.csv",
+    "sha256": "7231db6c419e79013f741d36832490207c30017ed26f37921b69f4a8b7314336"
+  },
+  "300/ddG/RaSP / released": {
+    "file": "artifacts/results/native_stability_300K/rasp_published.csv",
+    "sha256": "6f87af5841ef55c121ffa48065781cae6e648f60bb69265ec601a5706094660c"
+  },
+  "300/ddG/FoldX": {
+    "file": "artifacts/results/extrapolated_300K/foldx/predictions.csv",
+    "sha256": "9d9a47bf1e918aeafeb02ce293549e7c26f724fb248cbdcf269a791913cece13"
+  },
+  "300/ddG/Rosetta Cartesian-ddG": {
+    "file": "artifacts/results/extrapolated_300K/rosetta/predictions.csv",
+    "sha256": "3ecf4882f7b62482e92c478e309102fcb0a4b60a727e8aa36a95a5aa3d8ac190"
+  }
+}

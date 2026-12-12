@@ -84,9 +84,8 @@ def write_outputs(output, scores, paired):
     scores.to_csv(tables / "benchmark_scores.csv", index=False)
     paired.to_csv(tables / "benchmark_paired.csv", index=False)
     layout = (HERE / "data/benchmark/figure_layout.tex.in").read_text()
-    contrasts = paired.set_index(["temperature", "target", "comparator"])
     rows = [r"\begingroup\small", r"\begin{longtable}{llrrl}",
-            r"\caption{Benchmark scores by target. MAE and its conditional 95\% mutant-bootstrap interval are in kJ mol$^{-1}$.}\label{tab:allbench}\\",
+            r"\caption{Benchmark scores by target. All 340 K comparisons used only 340 K labels for training. MAE and its conditional 95\% mutant-bootstrap interval are in kJ mol$^{-1}$.}\label{tab:allbench}\\",
             r"\toprule Target & Model & MAE & $R^2$ & 95\% interval\\\midrule"]
     for (temp, target), methods in PANELS.items():
         frame = scores[(scores.temperature == temp) & (scores.target == target)].set_index("method")
@@ -95,18 +94,27 @@ def write_outputs(output, scores, paired):
             r = frame.loc[method]
             rows.append(f"{temp} K ${latex}$ & {method} & {r.mae:.3f} & {r.r2:.3f} & "
                         + f"[{r.low:.2f}, {r.high:.2f}] " + r"\\")
-        title = f"{temp} K, ${latex}$" + (" (extrapolated)" if temp == 300 else "")
-        ref = frame.loc["MT-dG", "mae"]
-        lines = [rf"\benchtarget{{{title}}}{{{ref:.2f}}}"]
-        for method in methods:
-            if temp == 300 and method in {"PROSTATA / released", "FoldX"}:
-                lines.append(r"\addlinespace[7pt]")
-            delta = contrasts.loc[(temp, target, method)]
-            ci = rf"\cirow{{{delta.low:.5f}}}{{{delta.mae_difference:.5f}}}{{{delta.high:.5f}}}"
+        task = "Folding" if target == "dG" else "Mutation"
+        title = f"{temp} K, {task} " + "$" + latex + "$"
+        if temp == 300:
+            title += " (extrapolated)"
+        lines = [rf"\benchtarget{{{title}}}"]
+        for method, mae in frame.loc[["MT-dG", *methods], "mae"].sort_values(kind="stable").items():
             label = method.replace(" / ", ", ").replace("fresh task network", "fresh task weights")
-            lines.append(f"{label} & {frame.loc[method, 'mae']:.2f} & " + ci + r"\\")
+            value = f"{mae:.2f}"
+            if method == "MT-dG":
+                value = rf"\textbf{{{value}}}"
+            lines.append(f"{label} & {value}" + r"\\")
         layout = layout.replace(f"%ROWS_{temp}_{target}%", "\n".join(lines))
     (figures / "benchmark_comparison.tex").write_text(layout)
+    rows.extend([r"\bottomrule\end{longtable}", r"\endgroup"])
+    rows.extend([r"\begingroup\small", r"\begin{longtable}{llrr}",
+                 r"\caption{Paired MAE differences (MT-dG minus comparator) and 95\% mutant-bootstrap intervals, in kJ mol$^{-1}$. Negative values favor MT-dG.}\label{tab:benchpaired}\\",
+                 r"\toprule Target & Comparator & Difference & 95\% interval\\\midrule\endhead"])
+    for row in paired.itertuples(index=False):
+        target = r"\Delta G" if row.target == "dG" else r"\Delta\Delta G"
+        rows.append(f"{row.temperature} K " + "$" + target + "$"
+                    + f" & {row.comparator} & {row.mae_difference:.2f} & [{row.low:.2f}, {row.high:.2f}]" + r"\\")
     rows.extend([r"\bottomrule\end{longtable}", r"\endgroup"])
     (tables / "all_benchmark_scores.tex").write_text("\n".join(rows) + "\n")
 

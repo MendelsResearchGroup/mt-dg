@@ -1,24 +1,36 @@
-# MT-dG Chignolin
+# MT-dG
 
-MT-dG predicts folding free energies for CLN025 and its point mutants from short molecular dynamics trajectories. The [autoencoder](mtdg/autoencoder.py) encodes frame geometry and potential energy. The [predictor](mtdg/model.py) summarizes frames and combines temperatures using attention.
+Code and data for *Learning Conformational Free-Energy Differences from Short Multitemperature Molecular Dynamics Simulations*. The dataset covers CLN025 and 37 point mutants at 340–520 K.
 
-**Reproduce the manuscript scores and main figures** with Python 3.10+ and Supporting Data S1:
+| Figure 2 predictor | Input per sequence |
+|---|---|
+| [Static MLP](mtdg/static.py) | One energy-minimized folded structure, reused at every target temperature. |
+| [Single-temperature MT-dG](mtdg/trajectory.py) | Ten independent folded/extended trajectory pairs at the target temperature. |
+| [Multitemperature MT-dG](mtdg/trajectory.py) | One folded/extended trajectory pair at each of ten temperatures. |
+
+Both trajectory arms use the same [predictor](mtdg/model.py). It encodes each frame, computes the mean and variance of the learned frame features within each pair, and uses attention over the ten pair summaries. Each arm uses 200 ns per sequence. Figure 2a,b uses labels at the target temperature only.
+
+## Reproduce the figures and scores
+
+From the repository root, run:
 
 ```sh
 python -m pip install -r requirements.txt
-unzip /path/to/MT-dG-supporting-data-S1.zip 'data/*' -d evaluation
-mkdir -p evaluation/figures
+mkdir -p evaluation/figures evaluation/tables
 python evaluation/verify_trajectory_results.py
 python evaluation/verify_members.py
-python evaluation/plot_figure2.py
-python evaluation/plot_benchmark_reference_lines.py
+for script in evaluation/plot_*.py; do python "$script"; done
 ```
 
-Figure 2 compares original multitemperature trajectories with independently relaxed, single-temperature replicas at 200 ns of production per sequence.
+The [evaluation data](evaluation/data) include the reference grid, held-out predictions and Supporting Data S1 inputs. The [WT PDB](data/WT.pdb), [38 minimized structures and descriptors](data/static), and [eight folds](mtdg/recipe.json) are included. To refit the static nine-seed ensemble for one fold, run `python -m mtdg.static --target 340 --fold 0`. Add `--search` to repeat the 36-setting validation search.
 
-**Refit one ensemble member** with the original frozen autoencoder latents and the [training recipe](mtdg/recipe.json):
+## Run MT-dG from frame descriptors
+
+Download the desired archive from [paper inputs v1](https://github.com/MendelsResearchGroup/mt-dg/releases/tag/paper-inputs-v1). Each contains the original sampled geometry and whole-system energy values, mutant ordering, frozen encoders, and fitted predictor weights. For example:
 
 ```sh
-python -m mtdg.train_member --latents /path/to/tuned_energy_latents/all \
-  --output refits --fold 1 --ae-seed 0 --head-seed 0
+unzip single-340.zip -d inputs/single-340
+python -m mtdg.trajectory --inputs inputs/single-340 --target 340 --fold 0 --ae-seed 0 --head-seed 0
 ```
+
+Use `multi.zip` for the ten-temperature trajectories. Add `--refit` to repeat validation stopping and supervised refitting. For the all-label multitemperature comparison in the SI, replace `--target 340` with `--all-labels`. Each held-out prediction averages three encoder seeds × three predictor seeds. The [data notes](data/README.md) describe the array layouts and checksums.

@@ -1,0 +1,230 @@
+[
+  {
+    "name": "D2A",
+    "structure": "structures/D2A.gro",
+    "sha256": "cb16756356ac143610d248e9738e6e2dad544a08c24f1b7d0e373325e26c7c32",
+    "energy": -51102.7734375
+  },
+  {
+    "name": "D2C",
+    "structure": "structures/D2C.gro",
+    "sha256": "faeec65b8ac781488aedad9dd7efec0395688332d750732e83cc0b823e324034",
+    "energy": -54199.8046875
+  },
+  {
+    "name": "D2E",
+    "structure": "structures/D2E.gro",
+    "sha256": "9b8f57419e4584e13c0795823f344861ef37deb51cfdcfd223becf6a7e06fb2f",
+    "energy": -54189.62890625
+  },
+  {
+    "name": "D2K",
+    "structure": "structures/D2K.gro",
+    "sha256": "ff1159296ea679619205f9b0e0d88a510f9f8fcd3601f73c7fe82e4c4371e958",
+    "energy": -53504.31640625
+  },
+  {
+    "name": "D2M",
+    "structure": "structures/D2M.gro",
+    "sha256": "864b9b7bfd7376e91a7922a51a3548ab600f5794027e8da15c7914e21f045826",
+    "energy": -54626.4296875
+  },
+  {
+    "name": "D2N",
+    "structure": "structures/D2N.gro",
+    "sha256": "55474c889f4c2744611655bc74a77d3212ca0a7e637deb635acdcbe6af54b618",
+    "energy": -55653.13671875
+  },
+  {
+    "name": "D2R",
+    "structure": "structures/D2R.gro",
+    "sha256": "42127aa9a3ae9f09ee4688b7ac4446baedb5c18c761b9ab3ba19aec43d46daab",
+    "energy": -55006.12890625
+  },
+  {
+    "name": "D2Y",
+    "structure": "structures/D2Y.gro",
+    "sha256": "f7d542e19ec70cc83e1c275ab67ccdc288ac40231855135a4e6e918f06a2d673",
+    "energy": -55515.02734375
+  },
+  {
+    "name": "E4A",
+    "structure": "structures/E4A.gro",
+    "sha256": "385a80f2edd7402aa633a3bdc888262d88d3e7285f2930c3094e2cf028f77b27",
+    "energy": -45916.20703125
+  },
+  {
+    "name": "E4G",
+    "structure": "structures/E4G.gro",
+    "sha256": "51e4d21583b4b99dbc93afc768b66888e0d4bc4eb5d3a1a71c59ef589ac63ad3",
+    "energy": -46996.6015625
+  },
+  {
+    "name": "E4R",
+    "structure": "structures/E4R.gro",
+    "sha256": "af92531afa3fec0d380279cca2572fab6496d96d952d97ff9d9bf043b1f81514",
+    "energy": -72705.46875
+  },
+  {
+    "name": "E4Y",
+    "structure": "structures/E4Y.gro",
+    "sha256": "e4543b1eb501e4779412d0134bbe2215729f79293eddc1ef7b06cb299b4dbe08",
+    "energy": -68986.4453125
+  },
+  {
+    "name": "P3C",
+    "structure": "structures/P3C.gro",
+    "sha256": "c7bac70e505d548e9690e5542acf42ba305707aa54557cdecdde4dbad6b052d7",
+    "energy": -55460.84375
+  },
+  {
+    "name": "P3D",
+    "structure": "structures/P3D.gro",
+    "sha256": "0f246b2c3340dcad5beaab334218e820a974e561af1bbd0d2d36eaed4b6f4a8a",
+    "energy": -54872.64453125
+  },
+  {
+    "name": "P3M",
+    "structure": "structures/P3M.gro",
+    "sha256": "68036a581a18491ab6055dc1e074a856b7c4a6d04297528d99146c6b7484cd3e",
+    "energy": -55271.67578125
+  },
+  {
+    "name": "P3R",
+    "structure": "structures/P3R.gro",
+    "sha256": "ae690c89ad6c72fa235d2d63c780ed4e4416b4311431dbae1d3962c4359238d6",
+    "energy": -55716.92578125
+  },
+  {
+    "name": "T5D",
+    "structure": "structures/T5D.gro",
+    "sha256": "6c509101319a585ea9a3fa4c6ba55f67691543bb21176aee03fb2857ca00bc9b",
+    "energy": -56052.5234375
+  },
+  {
+    "name": "T5G",
+    "structure": "structures/T5G.gro",
+    "sha256": "4e4c04dd5d3fc8ac11b436150e6078086bd45e91bc46d71c66366eace9b9edfb",
+    "energy": -56993.1875
+  },
+  {
+    "name": "T5R",
+    "structure": "structures/T5R.gro",
+    "sha256": "7545a3a4d72bf4bd32e1f5e5a6e54c7329dbbdb84ebaff7b344e8ee3e0098825",
+    "energy": -56653.8046875
+  },
+  {
+    "name": "T5Y",
+    "structure": "structures/T5Y.gro",
+    "sha256": "f718afbef0dfb39587a947301ac33a8375cea00034885770eb800b8283124a6e",
+    "energy": -54354.30859375
+  },
+  {
+    "name": "T7D",
+    "structure": "structures/T7D.gro",
+    "sha256": "2d3be605e99f510579c70bdfb3a837e7ad9029f4a30e7876d89f336898cdc94c",
+    "energy": -56744.90234375
+  },
+  {
+    "name": "T7G",
+    "structure": "structures/T7G.gro",
+    "sha256": "0c08b592ba4e653eacbc3644f718d431e69d7d032a47bbb8340459ca05f1fa87",
+    "energy": -56967.9375
+  },
+  {
+    "name": "T7Q",
+    "structure": "structures/T7Q.gro",
+    "sha256": "db5f9401be1c28dea0b8e1945f73632ee2e8868656835c33df18467b9c6e8701",
+    "energy": -57526.015625
+  },
+  {
+    "name": "T7R",
+    "structure": "structures/T7R.gro",
+    "sha256": "19aacf500e771c5539e095cd64c5e590b4318412ba2c150be3d182349a7af764",
+    "energy": -56827.58203125
+  },
+  {
+    "name": "T7V",
+    "structure": "structures/T7V.gro",
+    "sha256": "dcdf5bf0dde0426abfe006891faa9f6ec329ddfb21907f18b7b1270e5e9ec353",
+    "energy": -54555.43359375
+  },
+  {
+    "name": "T7Y",
+    "structure": "structures/T7Y.gro",
+    "sha256": "3c8c047aeffe50d4b74cc640a82309d8bb6db3d160ddc3cbc5efd979818f7172",
+    "energy": -56019.68359375
+  },
+  {
+    "name": "WT",
+    "structure": "structures/WT.gro",
+    "sha256": "24e46962aae955543579777acdde0e65d3ac39733c14b89b9aa2fd2fd1c11b12",
+    "energy": -55234.97265625
+  },
+  {
+    "name": "Y0A",
+    "structure": "structures/Y0A.gro",
+    "sha256": "b5ad9aac181e8f05c5150e5a929c8dd16cf5aa2abd6f55bd621ddd59888bbbff",
+    "energy": -55745.5703125
+  },
+  {
+    "name": "Y0E",
+    "structure": "structures/Y0E.gro",
+    "sha256": "7a738cc7a5ff10b41646b521b87dca6a0cd175caa0e45ab41b6e905c13f492c8",
+    "energy": -54807.05078125
+  },
+  {
+    "name": "Y0Q",
+    "structure": "structures/Y0Q.gro",
+    "sha256": "6e796c72e7b47d4088ba2c2d0c58968ba9dff21c8b37f4067a5e2d874c2809ac",
+    "energy": -56618.453125
+  },
+  {
+    "name": "Y0R",
+    "structure": "structures/Y0R.gro",
+    "sha256": "5e5695aff4a4e3c53a3a6afe704ac43b6b96d7eb28076268bfb2de875569822f",
+    "energy": -54737.3046875
+  },
+  {
+    "name": "Y9A",
+    "structure": "structures/Y9A.gro",
+    "sha256": "83f8d6b5d0cbf90e4204fd71bdd34d93025563e2b1e394adbdf0a58d7d3a09aa",
+    "energy": -54521.81640625
+  },
+  {
+    "name": "Y9E",
+    "structure": "structures/Y9E.gro",
+    "sha256": "cc4a1acab319babb8fa891a4e45c1e412c10bee14c026279e47a3576f435945f",
+    "energy": -56941.04296875
+  },
+  {
+    "name": "Y9G",
+    "structure": "structures/Y9G.gro",
+    "sha256": "1851407c770f634dfc939c3d28aa955061ffa940317c59498804ea90900ef9dc",
+    "energy": -56283.83984375
+  },
+  {
+    "name": "Y9K",
+    "structure": "structures/Y9K.gro",
+    "sha256": "d4b22b26bc304918336a257faf673621e2b61097e3e0990edd97dd2bbc331e70",
+    "energy": -54789.48046875
+  },
+  {
+    "name": "Y9Q",
+    "structure": "structures/Y9Q.gro",
+    "sha256": "3363e493fb96b357655dc34c65bc9af746c62d0e138f388de231826b062f7982",
+    "energy": -55558.6640625
+  },
+  {
+    "name": "Y9R",
+    "structure": "structures/Y9R.gro",
+    "sha256": "fa1f94f34be5f13fc24aad703fad5cc96e6e72cb23a89151edd155117de189de",
+    "energy": -55289.1640625
+  },
+  {
+    "name": "Y9V",
+    "structure": "structures/Y9V.gro",
+    "sha256": "651b9a48c02f6d9dee474fdcf3aade30ab7cc3985e6df15a020f5daa8fc4048a",
+    "energy": -55880.2734375
+  }
+]

@@ -10,6 +10,8 @@ Code and data for *Learning Conformational Free-Energy Differences from Short Mu
 
 Both trajectory arms use the same [predictor](mtdg/model.py). It encodes each frame, computes the mean and variance of the learned frame features within each pair, and uses attention over the ten pair summaries. Each arm uses 200 ns per sequence. Figure 2a,b uses labels at the target temperature only.
 
+Figure 2d,e uses all ten label temperatures. Each source contributes one original pair plus enough independent pairs to give ten separate summaries per sequence. The [refit records](evaluation/data/heatmap_refits.csv) cover the 1, 2 and 5 source columns. They retain the selected settings and use validation MSE for stopping (2,000 epochs maximum, patience 350). The ten-source column is unchanged.
+
 ## Reproduce the figures and scores
 Open [the worked notebook](evaluation/paper_figures.ipynb) in JupyterLab to follow one 340 K training example and reproduce Figures 1–3. Install JupyterLab in the same Python environment as the requirements below. Set `RETRAIN = True` to train both networks with the released multitemperature inputs.
 

@@ -64,6 +64,14 @@ for (label, _, style), metrics in zip(series, scores):
 paired_gains = np.diff(scores.mean(axis=-1), axis=0)
 paired_gains[:, 0] *= -1
 if __name__ == '__main__':
+    # The static AE control is reported in the text only.
+    with np.load(data / 'static_ae_control.npz') as control:
+        np.testing.assert_array_equal(control['mutants'], sorted(pred.mutant.unique()))
+        np.testing.assert_array_equal(control['temperatures'], temps)
+        for name, estimate in [('Static MT-dG', control['members'].mean(0)), ('Static MLP', predictions[0])]:
+            error = estimate - y
+            r2 = 1 - (error**2).sum(0) / ((y - y.mean(0))**2).sum(0)
+            print(f'{name} mean R² {r2.mean():.3f}, MAE {np.abs(error).mean():.3f} kJ/mol')
     for i, changes in enumerate(paired_gains):
         print(f'{series[i][0]} → {series[i+1][0]}')
         for name, change in zip(('MAE reduction', 'R² increase'), changes):

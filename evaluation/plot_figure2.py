@@ -58,11 +58,18 @@ predictions = np.stack([values(column) for _, column, _ in series])
 scores = bootstrap_scores(y, predictions)
 for (label, _, style), metrics in zip(series, scores):
     for ax, metric in zip(axes[:2], metrics):
-        lo, hi = np.quantile(metric[1:], [.025, .975], axis=0)
-        ax.fill_between(temps, lo, hi, color=style['color'], alpha=.10, lw=0, zorder=1)
         ax.plot(temps, metric[0], label=label, **style)
-axes[1].axhline(0, color=GREY, lw=.8, ls='--', zorder=1)
-axes[1].set_yticks([-.8, -.4, 0, .4, .8])
+
+# SI Section 2.4. Positive changes mean lower MAE or higher R².
+paired_gains = np.diff(scores.mean(axis=-1), axis=0)
+paired_gains[:, 0] *= -1
+if __name__ == '__main__':
+    for i, changes in enumerate(paired_gains):
+        print(f'{series[i][0]} → {series[i+1][0]}')
+        for name, change in zip(('MAE reduction', 'R² increase'), changes):
+            lo, hi = np.quantile(change[1:], [.025, .975])
+            print(f'{name} {change[0]:.3f} [{lo:.3f}, {hi:.3f}]')
+
 axes[0].set_ylabel('MAE (kJ/mol)')
 axes[1].set_ylabel('Within-temperature R²')
 for ax in axes[:2]:

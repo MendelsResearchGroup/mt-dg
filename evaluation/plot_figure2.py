@@ -38,10 +38,31 @@ series = [
     ('Target-temp. trajectories', 'target_temperature_target_label', trajectory_styles['same']),
     ('MT-dG', 'ten_temperatures_target_label', trajectory_styles['multi']),
 ]
-for label, column, style in series:
-    error = values(column) - y
-    axes[0].plot(temps, np.abs(error).mean(axis=0), label=label, **style)
-    axes[1].plot(temps, 1 - (error**2).sum(axis=0) / ((y-y.mean(axis=0))**2).sum(axis=0), **style)
+# Pair the models and all ten temperatures in each peptide resample.
+# Index zero is the observed cohort, excluded when computing percentiles.
+def bootstrap_scores(reference, predictions):
+    n = len(reference)
+    draws = np.random.default_rng(42).integers(n, size=(10000, n))
+    indices = np.vstack([np.arange(n), draws])
+    truth = reference[indices]
+    denominator = ((truth - truth.mean(axis=1, keepdims=True))**2).sum(axis=1)
+    scores = []
+    for prediction in predictions:
+        errors = prediction[indices] - truth
+        scores.append([np.abs(errors).mean(axis=1),
+                       1 - (errors**2).sum(axis=1) / denominator])
+    return np.asarray(scores)
+
+
+predictions = np.stack([values(column) for _, column, _ in series])
+scores = bootstrap_scores(y, predictions)
+for (label, _, style), metrics in zip(series, scores):
+    for ax, metric in zip(axes[:2], metrics):
+        lo, hi = np.quantile(metric[1:], [.025, .975], axis=0)
+        ax.fill_between(temps, lo, hi, color=style['color'], alpha=.10, lw=0, zorder=1)
+        ax.plot(temps, metric[0], label=label, **style)
+axes[1].axhline(0, color=GREY, lw=.8, ls='--', zorder=1)
+axes[1].set_yticks([-.8, -.4, 0, .4, .8])
 axes[0].set_ylabel('MAE (kJ/mol)')
 axes[1].set_ylabel('Within-temperature R²')
 for ax in axes[:2]:
@@ -73,7 +94,7 @@ for ax,metric,title in zip(lower,['R2','MAE'],['Mean within-temperature R²','MA
         rgb = np.array(im.cmap(im.norm(v))[:3])
         linear = np.where(rgb <= .04045, rgb/12.92, ((rgb+.055)/1.055)**2.4)
         color = 'black' if linear @ [.2126,.7152,.0722] > .179 else 'white'
-        ax.text(j,i,f'{v:.2f}',ha='center',va='center',color=color)
+        ax.text(j,i,f'{v:.2f}',ha='center',va='center',color=color,fontsize=10.5)
     ax.set(xticks=range(4),xticklabels=[1,2,5,10],yticks=range(6),yticklabels=[12,16,20,24,28,'33–34'],xlabel='Source temperatures',ylabel='Final training size')
     bottom.colorbar(im,ax=ax,shrink=.8, ticks=matplotlib.ticker.MaxNLocator(4))
     ax.set_title(('(d) ' if metric=='R2' else '(e) ') + title, fontsize=12, loc='left', fontweight='bold')

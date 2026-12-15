@@ -6,7 +6,7 @@ from torch import nn
 import hashlib
 import json
 from pathlib import Path
-from .model import MomentPredictor
+from .model import MTdG
 from .data import sample_training
 
 
@@ -73,7 +73,7 @@ def fit(d, c, init, fixed=None, maxepochs=2000, patience=350):
         raise ValueError('Validation MSE selection requires validation mutants')
     torch.manual_seed(init)
     rng = np.random.default_rng(init + 1000)
-    model = MomentPredictor(c, d['source_t'])
+    model = MTdG(c, d['source_t'])
     model.token[0] = PaperDropout(c['dropout'])
     # Start each published refit from its original weights and dropout RNG state.
     initial = Path(__file__).resolve().parents[1] / 'data/initialization' / f"w{c['width']}-s{init}.npz"

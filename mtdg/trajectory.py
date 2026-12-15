@@ -9,7 +9,7 @@ import torch
 
 from .autoencoder import FrameAutoencoder
 from .frame_features import circular_features
-from .model import MomentPredictor
+from .model import MTdG
 from .training import fit, predict
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,7 +85,7 @@ class Trajectories:
             norm = training["normalizer"]
             del training
         else:
-            model = MomentPredictor(self.config, self.sources)
+            model = MTdG(self.config, self.sources)
             folder = "all" if self.target is None else f"T{self.target}"
             with np.load(self.weights / folder / f"head{head}.npz") as ck:
                 model.load_state_dict({k:torch.from_numpy(ck[k]) for k in model.state_dict()})

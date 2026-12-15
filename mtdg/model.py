@@ -3,7 +3,7 @@ import torch
 from torch import nn
 
 
-class MomentPredictor(nn.Module):
+class MTdG(nn.Module):
     def __init__(self, config, source_t):
         super().__init__()
         width = config["width"]

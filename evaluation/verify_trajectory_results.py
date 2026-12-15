@@ -16,8 +16,16 @@ def scores(y, prediction):
 
 def main():
     data = HERE / 'data'
-    refs = pd.read_csv(data / 'figure2_predictions.csv').pivot(
-        index='mutant', columns='temperature_K', values='reference')
+    figure = pd.read_csv(data / 'figure2_predictions.csv').pivot(index='mutant', columns='temperature_K')
+    refs = figure['reference']
+    # Figure 2 uses separate pairs. The older pooled controls have different scores.
+    with np.load(HERE.parent / 'data/single_temperature_members.npz') as single:
+        single_mean = single['predictions'].mean(0)
+        expected = figure['target_temperature_target_label'].loc[single['mutants'], single['temperatures']]
+        np.testing.assert_allclose(single_mean, expected, rtol=0, atol=2e-6)
+    for column in ('target_temperature_target_label', 'ten_temperatures_target_label', 'ten_temperatures_all_labels'):
+        r2, mae = scores(refs.to_numpy(), figure[column].to_numpy())
+        print(f'{column}: mean R² {r2.mean():.3f}, MAE {mae.mean():.3f} kJ/mol')
     rows = []
     panels = json.loads((data / 'panel_splits.json').read_text())
     for path in sorted((data / 'trajectory_controls').glob('*.npz')):
@@ -31,6 +39,12 @@ def main():
         assert members.shape == ((3 if name in panels else 9), *y.shape)
         assert np.isfinite(members).all()
         np.testing.assert_allclose(members.mean(axis=0), prediction, rtol=0, atol=2e-6)
+        if name.startswith('target_only_multi_'):
+            target = int(name.split('_')[-1])
+            expected = figure['ten_temperatures_target_label'].loc[names, target]
+            np.testing.assert_allclose(prediction.ravel(), expected, rtol=0, atol=2e-6)
+        if name == 'main':
+            np.testing.assert_allclose(prediction, figure['ten_temperatures_all_labels'].loc[names], rtol=0, atol=2e-6)
         if name in panels:
             split = panels[name]
             assert set(names) == set(split['test'])

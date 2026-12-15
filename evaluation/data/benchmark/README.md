@@ -1,13 +1,13 @@
 # Reproduce the CLN025 protein-stability comparison
 
-From the manuscript directory, run the following. Both commands use NumPy and pandas (tested with 2.2.6 and 2.3.0).
+Run the following commands from the repository root. Both commands use NumPy and pandas (tested with 2.2.6 and 2.3.0).
 
 ```bash
-python plot_benchmark_reference_lines.py --output benchmark_replay
-python data/benchmark/verify_members.py
+python evaluation/plot_benchmark_reference_lines.py
+python evaluation/verify_members.py
 ```
 
-The first command reconstructs all 21 ensemble scores, checks the reference for every mutant, and writes the editable LaTeX for Figure 3 (`figures/benchmark_comparison.tex`), the SI table, full-precision scores and paired differences (MT-dG minus each comparator). Each bootstrap sample draws variants with replacement, using the same indices for every method within a panel. It conditions on the fitted models and reference curves. The second command verifies the training-plus-validation and test identities in the saved refits, the fold-by-fold initialization choices, and each ensemble prediction. It also reads the five original FoldX differences and three Rosetta WT/mutant rounds for every mutation.
+The first command reconstructs all 21 ensemble scores, checks the reference for every mutant, and writes the editable LaTeX for Table 1 (`evaluation/figures/benchmark_comparison.tex`), the SI table, full-precision scores and paired differences (MT-dG minus each comparator). Each bootstrap sample draws mutants with replacement, using the same indices for every method within a panel. It conditions on the fitted models and reference curves. The second command verifies the training-plus-validation and test identities in the saved refits, the fold-by-fold initialization choices, and each ensemble prediction. It also reads the five original FoldX differences and three Rosetta WT/mutant rounds for every mutation.
 
 ## Which comparisons answer which question?
 
@@ -35,7 +35,7 @@ The mutation IDs index the sequence from zero (T7G is residue 8 in the structure
 To repeat one actual 300 K RaSP training run, use the published prepared features and frozen recipe. The command uses CPU PyTorch (original version 2.8.0) and requires no downloaded model weights.
 
 ```bash
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python data/benchmark/refit_rasp.py --fold 0 --member 0
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python evaluation/data/benchmark/refit_rasp.py --fold 0 --member 0
 ```
 
 On a fresh CPU refit of fold 0, member 0, the largest absolute deviation from the archived predictions was 0.0071 kJ/mol across four mutants. The command reports this difference; an optional `--atol` enforces a user-specified tolerance.

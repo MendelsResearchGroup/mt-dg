@@ -76,7 +76,7 @@
   "missing_logs": [],
   "evidence": {
     "original": {
-      "path": "/rg/mendels_prj/share/chignolin/10ns/runs/WT/340K/folded/folded.log",
+      "path": "chignolin/10ns/runs/WT/340K/folded/folded.log",
       "header_sha256": "b9b3e373ea0977607ae52b8050ae711acded0637465276a282163e8234487505",
       "compiled": {
         "integrator": "md",
@@ -99,7 +99,7 @@
       "plumed": "2.10.0 (git: Unknown) compiled on May 18 2026 at 20:11:18"
     },
     "replica340": {
-      "path": "/rg/mendels_prj/alexander.z/data/md_same_temperature_replicas_10ns/runs/WT/340K/folded/rep00/md.log",
+      "path": "md_same_temperature_replicas_10ns/runs/WT/340K/folded/rep00/md.log",
       "header_sha256": "33ad3dada8ce5fa17aea3d835e7b4ec40860d7785d9a8d97e17e1d0953966124",
       "compiled": {
         "integrator": "md",
@@ -122,7 +122,7 @@
       "plumed": "2.9.2 (git: Unknown) compiled on Sep  4 2024 at 12:23:39"
     },
     "replica520": {
-      "path": "/rg/mendels_prj/alexander.z/data/md_same_temperature_replicas_10ns/runs/WT/520K/unfolded/rep00/md.log",
+      "path": "md_same_temperature_replicas_10ns/runs/WT/520K/unfolded/rep00/md.log",
       "header_sha256": "5fa3bff95913283811cce782d06e88b96048e5c010b028c4d5fd0c1c1dd019c8",
       "compiled": {
         "integrator": "md",
@@ -145,7 +145,7 @@
       "plumed": "2.9.2 (git: Unknown) compiled on Sep  4 2024 at 12:23:39"
     },
     "nvt_input": {
-      "path": "/rg/mendels_prj/share/chignolin/10ns/runs/WT/340K/nvt.mdp",
+      "path": "chignolin/10ns/runs/WT/340K/nvt.mdp",
       "sha256": "b592d5a6a0f4a1ff7568a158bb7e17f9189484c29bf1d475ed61698b92c33cf3",
       "settings": {
         "title": "NVT Equilibration",
@@ -187,7 +187,7 @@
       }
     },
     "npt_input": {
-      "path": "/rg/mendels_prj/share/chignolin/10ns/runs/WT/340K/npt.mdp",
+      "path": "chignolin/10ns/runs/WT/340K/npt.mdp",
       "sha256": "f5a95444f8dfe57939b411da0363c572189e8955781eee802e5c5074c63c8928",
       "settings": {
         "title": "NPT equilibration",
@@ -230,7 +230,7 @@
       }
     },
     "md_input": {
-      "path": "/rg/mendels_prj/share/chignolin/10ns/runs/WT/340K/md.mdp",
+      "path": "chignolin/10ns/runs/WT/340K/md.mdp",
       "sha256": "25abfb496b35b223dbdbb6062968b51e0780afcb22584bcac41847b8be610780",
       "settings": {
         "title": "Production MD",

@@ -1,4 +1,4 @@
-"""Rebuild Figure 3, the SI benchmark table and paired comparisons from the supplement."""
+"""Rebuild Table 1, the SI benchmark table and paired comparisons from the supplement."""
 import argparse
 import json
 from pathlib import Path
@@ -84,20 +84,38 @@ def write_outputs(output, scores, paired):
     scores.to_csv(tables / "benchmark_scores.csv", index=False)
     paired.to_csv(tables / "benchmark_paired.csv", index=False)
     layout = (HERE / "data/benchmark/figure_layout.tex.in").read_text()
-    rows = [r"\begingroup\small", r"\begin{longtable}{llrrl}",
-            r"\caption{Benchmark scores by target. All 340 K comparisons used only 340 K labels for training. MAE and its conditional 95\% mutant-bootstrap interval are in kJ mol$^{-1}$.}\label{tab:allbench}\\",
-            r"\toprule Target & Model & MAE & $R^2$ & 95\% interval\\\midrule"]
+    differences = paired.set_index(["temperature", "target", "comparator"], verify_integrity=True)
+    rows = [
+        r"\begin{table}[H]",
+        r"\centering",
+        r"\caption{Benchmark scores and paired MAE differences by target. "
+        r"All 340~K comparisons used only 340~K labels for training. "
+        r"$\Delta$MAE is the MAE of MT-dG minus that of the comparator. "
+        r"Negative values favor MT-dG. MAEs, differences and their 95\% mutant-bootstrap "
+        r"intervals are in kJ mol$^{-1}$.}\label{tab:allbench}",
+        r"\fontsize{11}{14.5}\selectfont",
+        r"\setlength{\tabcolsep}{3pt}",
+        r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrcrc@{}}",
+        r"\toprule",
+        r"Model & $R^2$ & MAE & 95\% interval & $\Delta$MAE & 95\% interval\\",
+    ]
     for (temp, target), methods in PANELS.items():
         frame = scores[(scores.temperature == temp) & (scores.target == target)].set_index("method")
         latex = r"\Delta G" if target == "dG" else r"\Delta\Delta G"
-        for method in list(frame.index.drop("MT-dG")) + ["MT-dG"]:
-            r = frame.loc[method]
-            rows.append(f"{temp} K ${latex}$ & {method} & {r.mae:.3f} & {r.r2:.3f} & "
-                        + f"[{r.low:.2f}, {r.high:.2f}] " + r"\\")
         task = "Folding" if target == "dG" else "Mutation"
         title = f"{temp} K, {task} " + "$" + latex + "$"
         if temp == 300:
             title += " (extrapolated)"
+        rows.extend([r"\midrule", rf"\multicolumn{{6}}{{@{{}}l}}{{\textbf{{{title}}}}}\\[2pt]"])
+        for method, row in frame.sort_values("mae", kind="stable").iterrows():
+            if method == "MT-dG":
+                delta, interval = "---", "---"
+            else:
+                pair = differences.loc[(temp, target, method)]
+                delta = f"${pair.mae_difference:.2f}$"
+                interval = f"$[{pair.low:.2f}, {pair.high:.2f}]$"
+            rows.append(f"{method} & ${row.r2:.3f}$ & {row.mae:.3f} & "
+                        f"$[{row.low:.2f}, {row.high:.2f}]$ & {delta} & {interval}" + r"\\")
         lines = [rf"\benchtarget{{{title}}}"]
         for method, mae in frame.loc[["MT-dG", *methods], "mae"].sort_values(kind="stable").items():
             label = method.replace(" / ", ", ").replace("fresh task network", "fresh task weights")
@@ -107,15 +125,7 @@ def write_outputs(output, scores, paired):
             lines.append(f"{label} & {value}" + r"\\")
         layout = layout.replace(f"%ROWS_{temp}_{target}%", "\n".join(lines))
     (figures / "benchmark_comparison.tex").write_text(layout)
-    rows.extend([r"\bottomrule\end{longtable}", r"\endgroup"])
-    rows.extend([r"\begingroup\small", r"\begin{longtable}{llrr}",
-                 r"\caption{Paired MAE differences (MT-dG minus comparator) and 95\% mutant-bootstrap intervals, in kJ mol$^{-1}$. Negative values favor MT-dG.}\label{tab:benchpaired}\\",
-                 r"\toprule Target & Comparator & Difference & 95\% interval\\\midrule\endhead"])
-    for row in paired.itertuples(index=False):
-        target = r"\Delta G" if row.target == "dG" else r"\Delta\Delta G"
-        rows.append(f"{row.temperature} K " + "$" + target + "$"
-                    + f" & {row.comparator} & {row.mae_difference:.2f} & [{row.low:.2f}, {row.high:.2f}]" + r"\\")
-    rows.extend([r"\bottomrule\end{longtable}", r"\endgroup"])
+    rows.extend([r"\bottomrule", r"\end{tabular*}", r"\end{table}"])
     (tables / "all_benchmark_scores.tex").write_text("\n".join(rows) + "\n")
 
 

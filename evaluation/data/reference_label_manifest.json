@@ -18,8 +18,8 @@
     520
   ],
   "source_sha256": {
-    "/rg/mendels_prj/alexander.z/data/md_10ns/DeltaG_vs_T.csv": "d8e00fc6c7825d0024cfff2a43cce3be7a45400054b159e9c62603c1e1923363",
-    "/rg/mendels_prj/alexander.z/data/md_10ns/DeltaG_by_desired_temps.csv": "a036a07c5ac98693cdfb8914b1982e8b37131e63ec73661c8f638c402aa0add2"
+    "md_10ns/DeltaG_vs_T.csv": "d8e00fc6c7825d0024cfff2a43cce3be7a45400054b159e9c62603c1e1923363",
+    "md_10ns/DeltaG_by_desired_temps.csv": "a036a07c5ac98693cdfb8914b1982e8b37131e63ec73661c8f638c402aa0add2"
   },
   "max_abs_change_kJ_mol": 0.6304443970675004,
   "mean_abs_change_kJ_mol": 0.25575790138311355,

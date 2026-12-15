@@ -57,7 +57,7 @@
     "time_ps": [
       0.0
     ],
-    "trajectory": "/rg/mendels_prj/share/chignolin/10ns/runs/WT/340K/folded/folded.xtc"
+    "trajectory": "chignolin/10ns/runs/WT/340K/folded/folded.xtc"
   },
   "unfolded": {
     "ca_coordinates_angstrom": [
@@ -117,6 +117,6 @@
     "time_ps": [
       0.0
     ],
-    "trajectory": "/rg/mendels_prj/share/chignolin/10ns/runs/WT/340K/unfolded/unfolded.xtc"
+    "trajectory": "chignolin/10ns/runs/WT/340K/unfolded/unfolded.xtc"
   }
 }

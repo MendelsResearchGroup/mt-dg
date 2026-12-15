@@ -13,12 +13,14 @@ Both trajectory models use the same [predictor](mtdg/model.py). It encodes each 
 Figure 2d,e uses all ten label temperatures. Each source contributes one original pair plus enough independent pairs to give ten separate summaries per sequence. The [refit records](evaluation/data/heatmap_refits.csv) cover the 1, 2 and 5 source columns. They retain the selected settings and use validation MSE for stopping (2,000 epochs maximum, patience 350). The ten-source column uses only the original pairs.
 
 ## Reproduce the figures and scores
-Open [the worked notebook](evaluation/paper_figures.ipynb) in JupyterLab to follow one 340 K training example and reproduce Figures 1–2 and Table 1. Install JupyterLab in the same Python environment as the requirements below. Set `RETRAIN = True` to train both networks with the released multitemperature inputs.
+Open [the worked notebook](evaluation/paper_figures.ipynb) in JupyterLab to follow one 340 K training example and reproduce Figures 1–2 and Table 1. Set `RETRAIN = True` to train both networks with the released multitemperature inputs.
 
-Run the following from the repository root. The scripts also generate Figures S1 and S2 and the SI benchmark table.
+The pinned environment uses CPython 3.10.13 on Linux x86-64 and includes JupyterLab and CPU-only PyTorch. Run these commands from the repository root to reproduce the main and SI figures and benchmark tables.
 
 ```sh
-python -m pip install -r requirements.txt
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-linux-cpu.txt
 mkdir -p evaluation/figures evaluation/tables
 python evaluation/verify_trajectory_results.py
 python evaluation/verify_members.py

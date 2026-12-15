@@ -4,3 +4,4 @@ evaluation/tables/
 evaluation/figures/
 refits/
 inputs/
+.venv/

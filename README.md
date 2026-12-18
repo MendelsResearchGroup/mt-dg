@@ -1,5 +1,7 @@
 # MT-dG
 
+**[Read the preprint on bioRxiv](https://www.biorxiv.org/content/10.64898/2026.12.15.774273v1)**
+
 Code and data for *Learning Conformational Free-Energy Differences from Short Multitemperature Molecular Dynamics Simulations*. The dataset covers CLN025 and 37 point mutants at 340–520 K.
 
 | Figure 2 predictor | Input per sequence | Mean R² | MAE (kJ/mol) |

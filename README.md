@@ -14,6 +14,14 @@ Both trajectory models use the same [predictor](mtdg/model.py). It encodes each 
 
 Figure 2d,e uses all ten label temperatures. Each source contributes one original pair plus enough independent pairs to give ten separate summaries per sequence. The [refit records](evaluation/data/heatmap_refits.csv) cover the 1, 2 and 5 source columns. They retain the selected settings and use validation MSE for stopping (2,000 epochs maximum, patience 350). The ten-source column uses only the original pairs.
 
+[Figure 2 predictions (CSV)](evaluation/data/figure2_predictions.csv) contains 380 rows, one per sequence and temperature. For the fixed-budget comparison, use the two columns ending in `_target_label`. Compute R² and mean absolute error (kJ/mol) at each temperature, then average each metric over the ten temperatures.
+
+## Citation
+
+Alexander Zhilkin, Liad Habot and Dan Mendels. *Learning Conformational Free-Energy Differences from Short Multitemperature Molecular Dynamics Simulations*. bioRxiv, 2026. [doi:10.64898/2026.12.15.774273](https://doi.org/10.64898/2026.12.15.774273).
+
+See [CITATION.cff](CITATION.cff) for the author ORCID identifiers and preferred citation. Please include the commit or release used in your analysis.
+
 ## Reproduce the figures and scores
 Open [the worked notebook](evaluation/paper_figures.ipynb) in JupyterLab to follow one 340 K training example and reproduce Figures 1–2 and Table 1. Set `RETRAIN = True` to train both networks with the released multitemperature inputs.
 

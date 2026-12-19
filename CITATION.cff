@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "For the MT-dG model and the CLN025 benchmark, please cite the bioRxiv preprint below. Include the commit or release used for your analysis."
+type: software
+title: "MT-dG: folding free energies from multitemperature molecular dynamics"
+authors:
+  - name: Mendels Research Group
+    website: "https://mendelsgroup.net.technion.ac.il/"
+repository-code: "https://github.com/MendelsResearchGroup/mt-dg"
+abstract: "MT-dG estimates folding free energies from short molecular dynamics trajectories. The repository includes evaluation code, reference free energies and held-out predictions for Chignolin CLN025 and 37 point mutants."
+keywords:
+  - MT-dG
+  - Chignolin
+  - CLN025
+  - folding free energy
+  - peptide stability
+  - molecular dynamics
+  - machine learning
+preferred-citation:
+  type: article
+  title: "Learning Conformational Free-Energy Differences from Short Multitemperature Molecular Dynamics Simulations"
+  authors:
+    - family-names: Zhilkin
+      given-names: Alexander
+      orcid: "https://orcid.org/0009-0002-7205-1387"
+    - family-names: Habot
+      given-names: Liad
+      orcid: "https://orcid.org/0009-0001-0409-5313"
+    - family-names: Mendels
+      given-names: Dan
+      orcid: "https://orcid.org/0000-0002-2408-3133"
+  journal: bioRxiv
+  year: 2026
+  month: 12
+  doi: "10.64898/2026.12.15.774273"
+  url: "https://www.biorxiv.org/content/10.64898/2026.12.15.774273v1"

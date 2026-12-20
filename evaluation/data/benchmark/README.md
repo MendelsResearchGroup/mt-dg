@@ -42,12 +42,14 @@ We did not exhaustively screen upstream pretraining sets for homologs.
 | FoldX | Supply the FoldX executable and resources. The archive contains mutation inputs, commands and paired differences. [BuildModel documentation](https://foldxsuite.crg.eu/command/BuildModel) |
 | Rosetta | Supply Rosetta and its database. The archive contains the selected WT structure, relaxation script, commands, seeds and scores. [Cartesian-ddG documentation](https://docs.rosettacommons.org/docs/latest/cartesian-ddG) |
 
-To repeat one actual 300 K RaSP training run, use the published prepared features and frozen recipe. The command uses CPU PyTorch (original version 2.8.0) and requires no downloaded model weights.
+To refit one RaSP member from the prepared features, run either command with CPU PyTorch. The 340 K RaSP and PROSTATA notebook fits use `native_stability_340K/code/run.py` to switch the shared trainer to the direct `ddg` labels.
 
 ```bash
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python evaluation/data/benchmark/refit_rasp.py --fold 0 --member 0
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python evaluation/data/benchmark/refit_rasp.py --temperature 300 --fold 0 --member 0
+python evaluation/data/benchmark/refit_rasp.py --temperature 340 --fold 0 --member 0
 ```
 
-On a fresh CPU refit of fold 0, member 0, the largest absolute deviation from the archived predictions was 0.0071 kJ/mol across four mutants. The command reports this difference; an optional `--atol` enforces a user-specified tolerance.
+The script verifies fold membership and training duration, then reports the largest absolute difference from archived predictions. CPU refits of this member differed by 0.0071 kJ/mol at 300 K and 0.1473 kJ/mol at 340 K. Use `--atol` to enforce a tolerance.
 
 Training all trajectory comparators from scratch additionally requires the original MD descriptor banks and fold-specific encoder artifacts. The scoring bundle includes member predictions and fold settings. Rebuilding the original population-derived ΔG grid itself also requires its upstream sampling and population-analysis provenance. The exact grid used for every score is included.

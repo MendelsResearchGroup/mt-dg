@@ -62,13 +62,41 @@ def verify(folder):
                         members.append(row["prediction"])
                     ensemble = np.sort(members, axis=0)[4] if count == 10 else np.mean(members, axis=0)
                     compare(temp, "ddG", method, split["test"], np.asarray(ensemble).ravel())
-        for temp,target,scheme in [(340,"dG","absolute"),(340,"ddG","point"),(300,"ddG","point")]:
-            with np.load(folder/f"mt_dg_{temp}_{target}.npz") as z:
-                assert sorted(z["mutants"])==sorted(n for fold in splits[scheme] for n in fold["test"])
-                members=z["individual_predictions"]
-                assert members.shape[:2]==(9,len(z["mutants"]))
-                np.testing.assert_allclose(members.mean(0),z["prediction"],atol=2e-6,rtol=0)
-                compare(temp,target,"MT-dG",z["mutants"],z["prediction"][:,0])
+        settings = json.loads((folder / "mt-dg/settings.json").read_text())
+        pairs = settings["seed_pairs"]
+        assert pairs == [[ae, head] for ae in range(3) for head in range(3)]
+        for temp, target, scheme in [(340, "dG", "absolute"), (340, "ddG", "point"), (300, "ddG", "point")]:
+            task = f"{temp}_{target}"
+            selection = record(f"mt_dg/{task}/selection.json")["folds"]
+            with np.load(folder / f"mt_dg_{task}.npz") as z:
+                names = list(z["mutants"])
+                assert sorted(names) == sorted(n for fold in splits[scheme] for n in fold["test"])
+                members = z["individual_predictions"]
+                assert members.shape == (9, len(names), 1)
+                for f, split in enumerate(splits[scheme]):
+                    row = record(f"mt_dg/{task}/fold{f}.json")
+                    for part in ("train", "validation", "refit", "test"):
+                        assert row[part] == split[part]
+                    choice = selection[str(f)]
+                    losses = choice["validation_mse"]
+                    winner = choice["grid_index"]
+                    assert winner == int(min(losses, key=losses.get))
+                    cfg = settings["tasks"][task]["folds"][str(f)]
+                    assert row["settings"] == choice["grid"][winner] == {
+                        k: v for k, v in cfg.items() if k != "epochs"
+                    }
+                    idx = [names.index(n) for n in row["test"]]
+                    assert len(row["members"]) == len(pairs)
+                    for i, member in enumerate(row["members"]):
+                        assert member["seed_pair"] == pairs[i]
+                        best, stop = np.inf, None
+                        for epoch, mse in member["validation_epoch_mse"]:
+                            if mse < best - 1e-7:
+                                best, stop = mse, epoch
+                        assert stop == member["epochs"] == cfg["epochs"][i]
+                        np.testing.assert_allclose(member["prediction"], members[i, idx, 0], atol=2e-6, rtol=0)
+                np.testing.assert_allclose(members.mean(0), z["prediction"], atol=2e-6, rtol=0)
+                compare(temp, target, "MT-dG", names, z["prediction"][:, 0])
 
         native = "native_stability_300K"
         released = [record(f"{native}/prostata_native/member{i}.json") for i in range(5)]

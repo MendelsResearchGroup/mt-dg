@@ -1,0 +1,71 @@
+{
+  "split": "absolute",
+  "temperature_K": 340,
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+  "max_epochs": 2000,
+  "patience": 350,
+  "grid": [
+    {"lr": 1e-06, "weight_decay": 0.0},
+    {"lr": 1e-06, "weight_decay": 0.001},
+    {"lr": 1e-06, "weight_decay": 0.01},
+    {"lr": 1e-06, "weight_decay": 0.05},
+    {"lr": 1e-06, "weight_decay": 0.1},
+    {"lr": 1e-05, "weight_decay": 0.0},
+    {"lr": 1e-05, "weight_decay": 0.001},
+    {"lr": 1e-05, "weight_decay": 0.01},
+    {"lr": 1e-05, "weight_decay": 0.05},
+    {"lr": 1e-05, "weight_decay": 0.1},
+    {"lr": 3e-05, "weight_decay": 0.0},
+    {"lr": 3e-05, "weight_decay": 0.001},
+    {"lr": 3e-05, "weight_decay": 0.01},
+    {"lr": 3e-05, "weight_decay": 0.05},
+    {"lr": 3e-05, "weight_decay": 0.1},
+    {"lr": 0.0001, "weight_decay": 0.0},
+    {"lr": 0.0001, "weight_decay": 0.001},
+    {"lr": 0.0001, "weight_decay": 0.01},
+    {"lr": 0.0001, "weight_decay": 0.05},
+    {"lr": 0.0001, "weight_decay": 0.1}
+  ],
+  "folds": {
+    "0": {
+      "released": {"grid_index": 11, "epochs": [250, 300, 250, 250, 225, 200, 200, 250, 275]},
+      "fresh": {"grid_index": 19, "epochs": [675, 800, 1525, 1825, 925, 300, 775, 1425, 1975]},
+      "validation_choice": "released"
+    },
+    "1": {
+      "released": {"grid_index": 19, "epochs": [25, 0, 25, 0, 0, 0, 150, 25, 0]},
+      "fresh": {"grid_index": 17, "epochs": [1850, 1975, 650, 1925, 1150, 1400, 575, 700, 975]},
+      "validation_choice": "released"
+    },
+    "2": {
+      "released": {"grid_index": 18, "epochs": [25, 25, 125, 150, 25, 25, 200, 25, 50]},
+      "fresh": {"grid_index": 18, "epochs": [1875, 1900, 450, 275, 1325, 300, 1925, 1100, 650]},
+      "validation_choice": "fresh"
+    },
+    "3": {
+      "released": {"grid_index": 19, "epochs": [1250, 125, 0, 750, 1625, 0, 375, 200, 225]},
+      "fresh": {"grid_index": 15, "epochs": [1325, 1375, 800, 1925, 575, 825, 1475, 650, 1025]},
+      "validation_choice": "released"
+    },
+    "4": {
+      "released": {"grid_index": 18, "epochs": [75, 125, 175, 125, 200, 75, 175, 150, 25]},
+      "fresh": {"grid_index": 15, "epochs": [125, 425, 650, 675, 1650, 550, 1400, 1775, 1775]},
+      "validation_choice": "released"
+    },
+    "5": {
+      "released": {"grid_index": 15, "epochs": [25, 150, 25, 0, 0, 100, 0, 125, 0]},
+      "fresh": {"grid_index": 10, "epochs": [1625, 1475, 1525, 1325, 1025, 1725, 925, 125, 350]},
+      "validation_choice": "fresh"
+    },
+    "6": {
+      "released": {"grid_index": 5, "epochs": [500, 525, 750, 800, 500, 575, 775, 825, 850]},
+      "fresh": {"grid_index": 15, "epochs": [975, 550, 525, 725, 650, 1950, 750, 350, 1625]},
+      "validation_choice": "fresh"
+    },
+    "7": {
+      "released": {"grid_index": 17, "epochs": [750, 650, 350, 750, 750, 800, 450, 250, 550]},
+      "fresh": {"grid_index": 16, "epochs": [800, 550, 575, 250, 575, 1150, 1150, 300, 1500]},
+      "validation_choice": "released"
+    }
+  }
+}

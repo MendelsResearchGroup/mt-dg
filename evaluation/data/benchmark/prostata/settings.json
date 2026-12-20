@@ -1,0 +1,98 @@
+{
+  "split": "point",
+  "seeds": [0, 1, 2, 3, 4],
+  "member_order": ["outer", "concat", "pos_cat_cls", "pos", "cls"],
+  "end_to_end_grid": [
+    {"lr": 1e-06, "maxepochs": 3},
+    {"lr": 1e-06, "maxepochs": 10},
+    {"lr": 1e-06, "maxepochs": 30},
+    {"lr": 3e-06, "maxepochs": 3},
+    {"lr": 3e-06, "maxepochs": 10},
+    {"lr": 3e-06, "maxepochs": 30},
+    {"lr": 1e-05, "maxepochs": 3},
+    {"lr": 1e-05, "maxepochs": 10},
+    {"lr": 1e-05, "maxepochs": 30},
+    {"lr": 3e-05, "maxepochs": 3},
+    {"lr": 3e-05, "maxepochs": 10},
+    {"lr": 3e-05, "maxepochs": 30}
+  ],
+  "fixed": {"lr": 1e-05, "maxepochs": 3},
+  "folds_by_temperature_K": {
+    "340": {
+      "0": {
+        "notebook": {"grid_index": 2, "epochs": [13, 20, 24, 18, 10]},
+        "end_to_end": {"grid_index": 8, "epochs": [9, 10, 5, 6, 12]}
+      },
+      "1": {
+        "notebook": {"grid_index": 5, "epochs": [6, 14, 11, 15, 11]},
+        "end_to_end": {"grid_index": 8, "epochs": [5, 16, 4, 9, 10]}
+      },
+      "2": {
+        "notebook": {"grid_index": 2, "epochs": [18, 21, 16, 20, 18]},
+        "end_to_end": {"grid_index": 5, "epochs": [19, 23, 13, 12, 16]}
+      },
+      "3": {
+        "notebook": {"grid_index": 5, "epochs": [13, 15, 11, 12, 14]},
+        "end_to_end": {"grid_index": 10, "epochs": [3, 5, 6, 9, 8]}
+      },
+      "4": {
+        "notebook": {"grid_index": 5, "epochs": [11, 11, 23, 11, 17]},
+        "end_to_end": {"grid_index": 8, "epochs": [11, 8, 10, 4, 11]}
+      },
+      "5": {
+        "notebook": {"grid_index": 5, "epochs": [11, 19, 15, 16, 17]},
+        "end_to_end": {"grid_index": 5, "epochs": [8, 17, 13, 9, 13]}
+      },
+      "6": {
+        "notebook": {"grid_index": 2, "epochs": [27, 27, 22, 16, 12]},
+        "end_to_end": {"grid_index": 8, "epochs": [18, 17, 6, 14, 15]}
+      },
+      "7": {
+        "notebook": {"grid_index": 4, "epochs": [10, 9, 10, 8, 6]},
+        "end_to_end": {"grid_index": 11, "epochs": [10, 9, 12, 7, 22]}
+      }
+    },
+    "300": {
+      "0": {
+        "notebook": {"grid_index": 2, "epochs": [13, 18, 22, 19, 17]},
+        "end_to_end": {"grid_index": 8, "epochs": [8, 9, 5, 5, 14]}
+      },
+      "1": {
+        "notebook": {"grid_index": 2, "epochs": [10, 19, 20, 11, 14]},
+        "end_to_end": {"grid_index": 8, "epochs": [5, 14, 14, 7, 14]}
+      },
+      "2": {
+        "notebook": {"grid_index": 2, "epochs": [8, 19, 19, 20, 19]},
+        "end_to_end": {"grid_index": 5, "epochs": [9, 23, 23, 12, 19]}
+      },
+      "3": {
+        "notebook": {"grid_index": 5, "epochs": [13, 14, 20, 17, 14]},
+        "end_to_end": {"grid_index": 11, "epochs": [9, 17, 11, 8, 12]}
+      },
+      "4": {
+        "notebook": {"grid_index": 5, "epochs": [8, 6, 15, 12, 22]},
+        "end_to_end": {"grid_index": 5, "epochs": [4, 19, 8, 5, 7]}
+      },
+      "5": {
+        "notebook": {"grid_index": 5, "epochs": [11, 12, 4, 12, 7]},
+        "end_to_end": {"grid_index": 8, "epochs": [4, 10, 13, 15, 17]}
+      },
+      "6": {
+        "notebook": {"grid_index": 5, "epochs": [13, 22, 6, 15, 11]},
+        "end_to_end": {"grid_index": 8, "epochs": [15, 19, 6, 8, 11]}
+      },
+      "7": {
+        "notebook": {"grid_index": 5, "epochs": [10, 12, 14, 20, 26]},
+        "end_to_end": {"grid_index": 11, "epochs": [14, 7, 18, 7, 8]}
+      }
+    }
+  },
+  "notebook_grid": [
+    {"lr": 3e-06, "maxepochs": 3},
+    {"lr": 3e-06, "maxepochs": 10},
+    {"lr": 3e-06, "maxepochs": 30},
+    {"lr": 1e-05, "maxepochs": 3},
+    {"lr": 1e-05, "maxepochs": 10},
+    {"lr": 1e-05, "maxepochs": 30}
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "split": "known_wt",
+  "temperature_K": 340,
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+  "max_epochs": 2000,
+  "patience": 350,
+  "grid": [
+    {"lr": 1e-05, "weight_decay": 0.0},
+    {"lr": 1e-05, "weight_decay": 0.001},
+    {"lr": 1e-05, "weight_decay": 0.01},
+    {"lr": 1e-05, "weight_decay": 0.05},
+    {"lr": 1e-05, "weight_decay": 0.1},
+    {"lr": 0.0001, "weight_decay": 0.0},
+    {"lr": 0.0001, "weight_decay": 0.001},
+    {"lr": 0.0001, "weight_decay": 0.01},
+    {"lr": 0.0001, "weight_decay": 0.05},
+    {"lr": 0.0001, "weight_decay": 0.1},
+    {"lr": 0.0003, "weight_decay": 0.0},
+    {"lr": 0.0003, "weight_decay": 0.001},
+    {"lr": 0.0003, "weight_decay": 0.01},
+    {"lr": 0.0003, "weight_decay": 0.05},
+    {"lr": 0.0003, "weight_decay": 0.1},
+    {"lr": 0.001, "weight_decay": 0.0},
+    {"lr": 0.001, "weight_decay": 0.001},
+    {"lr": 0.001, "weight_decay": 0.01},
+    {"lr": 0.001, "weight_decay": 0.05},
+    {"lr": 0.001, "weight_decay": 0.1}
+  ],
+  "folds": {
+    "0": {
+      "released": {"grid_index": 18, "epochs": [25, 25, 25, 25, 250, 25, 25, 25, 25]},
+      "fresh": {"grid_index": 14, "epochs": [75, 75, 75, 125, 100, 125, 50, 75, 75]},
+      "validation_choice": "released"
+    },
+    "1": {
+      "released": {"grid_index": 9, "epochs": [50, 75, 75, 75, 50, 50, 50, 75, 50]},
+      "fresh": {"grid_index": 14, "epochs": [50, 75, 50, 100, 75, 100, 50, 50, 75]},
+      "validation_choice": "released"
+    },
+    "2": {
+      "released": {"grid_index": 13, "epochs": [50, 150, 50, 25, 225, 225, 50, 50, 50]},
+      "fresh": {"grid_index": 18, "epochs": [25, 25, 25, 625, 25, 450, 50, 450, 25]},
+      "validation_choice": "released"
+    },
+    "3": {
+      "released": {"grid_index": 19, "epochs": [225, 350, 650, 275, 700, 625, 925, 375, 600]},
+      "fresh": {"grid_index": 19, "epochs": [725, 350, 75, 825, 75, 75, 25, 575, 950]},
+      "validation_choice": "fresh"
+    },
+    "4": {
+      "released": {"grid_index": 9, "epochs": [25, 25, 125, 25, 50, 125, 50, 25, 50]},
+      "fresh": {"grid_index": 14, "epochs": [0, 100, 75, 375, 475, 50, 800, 25, 50]},
+      "validation_choice": "released"
+    },
+    "5": {
+      "released": {"grid_index": 5, "epochs": [50, 50, 50, 50, 50, 50, 75, 50, 50]},
+      "fresh": {"grid_index": 17, "epochs": [525, 25, 25, 25, 25, 25, 25, 25, 25]},
+      "validation_choice": "released"
+    },
+    "6": {
+      "released": {"grid_index": 0, "epochs": [1025, 925, 1250, 1100, 900, 1025, 1125, 1175, 950]},
+      "fresh": {"grid_index": 19, "epochs": [25, 200, 75, 1050, 50, 75, 1500, 50, 50]},
+      "validation_choice": "released"
+    },
+    "7": {
+      "released": {"grid_index": 19, "epochs": [150, 25, 25, 25, 75, 300, 75, 25, 50]},
+      "fresh": {"grid_index": 18, "epochs": [850, 50, 50, 50, 225, 50, 125, 600, 325]},
+      "validation_choice": "fresh"
+    }
+  }
+}

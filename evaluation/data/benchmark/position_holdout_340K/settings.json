@@ -2,9 +2,9 @@
   "section": "SI 2.3",
   "temperature_K": 340,
   "units": "kJ/mol",
-  "folds": "Use splits from ../../position_holdout_protocol.json. WT is used in supervised fitting for IFUM and ThermoMPNN only. Score all 37 mutants once. Only 340 K labels enter selection and fitting.",
+  "folds": "Use the seven folds in ../../position_holdout_protocol.json. WT participates in supervised fitting for both folding models and ThermoMPNN. Score the 37 mutants once each. Use only 340 K labels.",
   "methods": "Use the corresponding method folders for the training protocols. Settings below replace the eight-fold settings. Winner and fold indices start at zero. Learning rate runs give [rate, consecutive epochs]. Epochs and predictions follow member order.",
-  "trajectory": "Use all ten source temperatures. Omit zero-based raw columns 55 through 61 before circular encoding, giving 91 inputs. Use 1/35 instead of 1/42 for angular weights before division by three. Use the three frozen, position-specific encoders in seed order, then predictor seeds 0,1,2 per encoder. Fit direct mutant minus WT effects without supervised WT examples. Select settings by ensemble validation MSE.",
+  "trajectory": "Use all ten source temperatures. Omit zero-based raw columns 55 through 61 before circular encoding, giving 91 inputs. Use 1/35 instead of 1/42 for angular weights before division by three. Use the three frozen position-specific encoders in seed order and predictor seeds 0,1,2 per encoder. MT-dG predicts mutant minus WT effects directly without supervised WT examples. MT-dG folding predicts absolute folding free energy with WT in training.",
   "models": {
     "IFUM fine-tuned": {
       "target": "dG",
@@ -2541,6 +2541,2325 @@
           ]
         }
       ]
+    },
+    "MT-dG folding": {
+      "target": "dG",
+      "aggregation": "mean",
+      "folds": [
+        {
+          "fold": 0,
+          "winner": 10,
+          "validation_mse": {
+            "0": 5.2697281818520425,
+            "9": 4.982068919777326,
+            "10": 4.75631976872257
+          },
+          "epochs": [
+            450,
+            400,
+            775,
+            725,
+            125,
+            125,
+            225,
+            1175,
+            300
+          ],
+          "grid": [
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "dropout": 0.35,
+              "frames": 256,
+              "lr": 0.004,
+              "weight_decay": 0.05,
+              "width": 32
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.1,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.2,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.0,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.001,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.35,
+              "lr": 0.0002,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.35,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.0,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.35,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.05,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.002,
+              "weight_decay": 0.05,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.05,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.01,
+              "frames": 512
+            }
+          ]
+        },
+        {
+          "fold": 1,
+          "winner": 5,
+          "validation_mse": {
+            "0": 2.3269717425983285,
+            "6": 2.813913499433044,
+            "5": 2.060478654360653
+          },
+          "epochs": [
+            225,
+            200,
+            175,
+            1,
+            1,
+            225,
+            200,
+            175,
+            175
+          ],
+          "grid": [
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "dropout": 0.35,
+              "frames": 256,
+              "lr": 0.004,
+              "weight_decay": 0.05,
+              "width": 32
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.1,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.2,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.0,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.001,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.35,
+              "lr": 0.0002,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.35,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.0,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.35,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.05,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.002,
+              "weight_decay": 0.05,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.05,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.01,
+              "frames": 512
+            }
+          ]
+        },
+        {
+          "fold": 2,
+          "winner": 0,
+          "validation_mse": {
+            "0": 0.757252781501883,
+            "5": 2.145821244069244,
+            "16": 1.0628273613328065
+          },
+          "epochs": [
+            200,
+            1,
+            325,
+            125,
+            1,
+            200,
+            1,
+            150,
+            250
+          ],
+          "grid": [
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "dropout": 0.35,
+              "frames": 256,
+              "lr": 0.004,
+              "weight_decay": 0.05,
+              "width": 32
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.1,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.2,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.0,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.001,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.35,
+              "lr": 0.0002,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.35,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.0,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.35,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.05,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.002,
+              "weight_decay": 0.05,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.05,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.01,
+              "frames": 512
+            }
+          ]
+        },
+        {
+          "fold": 3,
+          "winner": 13,
+          "validation_mse": {
+            "0": 2.3310281470902896,
+            "16": 2.244614652848834,
+            "13": 2.0183114336863994
+          },
+          "epochs": [
+            875,
+            1400,
+            350,
+            1,
+            625,
+            475,
+            1,
+            50,
+            50
+          ],
+          "grid": [
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "dropout": 0.35,
+              "frames": 256,
+              "lr": 0.004,
+              "weight_decay": 0.05,
+              "width": 32
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.1,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.2,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.0,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.001,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.35,
+              "lr": 0.0002,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.35,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.0,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.35,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.05,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.002,
+              "weight_decay": 0.05,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.05,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.01,
+              "frames": 512
+            }
+          ]
+        },
+        {
+          "fold": 4,
+          "winner": 12,
+          "validation_mse": {
+            "0": 8.8922842263003,
+            "12": 8.301583788254447,
+            "15": 9.764689047189036
+          },
+          "epochs": [
+            425,
+            375,
+            250,
+            900,
+            875,
+            1325,
+            375,
+            350,
+            450
+          ],
+          "grid": [
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "dropout": 0.35,
+              "frames": 256,
+              "lr": 0.004,
+              "weight_decay": 0.05,
+              "width": 32
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.1,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.2,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.0,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.001,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.35,
+              "lr": 0.0002,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.35,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.0,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.35,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.05,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.002,
+              "weight_decay": 0.05,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.05,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.01,
+              "frames": 512
+            }
+          ]
+        },
+        {
+          "fold": 5,
+          "winner": 0,
+          "validation_mse": {
+            "0": 2.633324324130325,
+            "9": 3.403487028001912,
+            "13": 4.34437476499001
+          },
+          "epochs": [
+            425,
+            600,
+            250,
+            225,
+            500,
+            500,
+            350,
+            50,
+            75
+          ],
+          "grid": [
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "dropout": 0.35,
+              "frames": 256,
+              "lr": 0.004,
+              "weight_decay": 0.05,
+              "width": 32
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.1,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.2,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.0,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.001,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.35,
+              "lr": 0.0002,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.35,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.0,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.35,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.05,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.002,
+              "weight_decay": 0.05,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.05,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.01,
+              "frames": 512
+            }
+          ]
+        },
+        {
+          "fold": 6,
+          "winner": 1,
+          "validation_mse": {
+            "0": 0.38975921696360355,
+            "1": 0.32824728016092064,
+            "14": 0.41166204223746816
+          },
+          "epochs": [
+            150,
+            150,
+            125,
+            150,
+            125,
+            125,
+            125,
+            125,
+            125
+          ],
+          "grid": [
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "dropout": 0.35,
+              "frames": 256,
+              "lr": 0.004,
+              "weight_decay": 0.05,
+              "width": 32
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.1,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.2,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.0,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.001,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.35,
+              "lr": 0.0002,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.35,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 16,
+              "dropout": 0.0,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.35,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 64,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.01,
+              "frames": 512
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.05,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.002,
+              "weight_decay": 0.05,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.001,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.05,
+              "frames": 1001
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 128,
+              "dropout": 0.0,
+              "lr": 0.0002,
+              "weight_decay": 0.01,
+              "frames": 128
+            },
+            {
+              "latent_dim": 8,
+              "energy_mode": null,
+              "summary_dim": 1,
+              "summary_position": "before",
+              "use_summary_descriptors": false,
+              "hlda_guided": false,
+              "readout": "attention",
+              "width": 32,
+              "dropout": 0.2,
+              "lr": 0.0008,
+              "weight_decay": 0.01,
+              "frames": 512
+            }
+          ]
+        }
+      ]
+    },
+    "PROSTATA notebook": {
+      "target": "ddG",
+      "aggregation": "mean",
+      "folds": [
+        {
+          "fold": 0,
+          "winner": 5,
+          "validation_mse": [
+            3.797199432781334,
+            3.077179076831249,
+            3.0688058164464973,
+            3.4783006833036785,
+            3.4975826967287675,
+            3.0515291749982936
+          ],
+          "epochs": [
+            1,
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "fold": 1,
+          "winner": 5,
+          "validation_mse": [
+            24.01117980112514,
+            20.33720633793831,
+            18.847631859169507,
+            19.674774502147788,
+            16.075981733298867,
+            13.93631248242506
+          ],
+          "epochs": [
+            8,
+            12,
+            7,
+            7,
+            3
+          ]
+        },
+        {
+          "fold": 2,
+          "winner": 2,
+          "validation_mse": [
+            0.8793441259106123,
+            0.5785433646331083,
+            0.3428022044456759,
+            1.0258521317374494,
+            0.6028719062685088,
+            0.48451771732916793
+          ],
+          "epochs": [
+            21,
+            23,
+            25,
+            8,
+            13
+          ]
+        },
+        {
+          "fold": 3,
+          "winner": 5,
+          "validation_mse": [
+            7.655728694388146,
+            4.238570741259953,
+            3.7303973090595024,
+            5.0964728594897695,
+            3.8265271001141206,
+            2.6368344890939097
+          ],
+          "epochs": [
+            9,
+            22,
+            9,
+            9,
+            5
+          ]
+        },
+        {
+          "fold": 4,
+          "winner": 2,
+          "validation_mse": [
+            27.867089563976126,
+            21.86223422363928,
+            21.005932129254457,
+            25.27532122675137,
+            22.264592701035102,
+            21.563929215226924
+          ],
+          "epochs": [
+            16,
+            19,
+            9,
+            22,
+            9
+          ]
+        },
+        {
+          "fold": 5,
+          "winner": 2,
+          "validation_mse": [
+            20.105291121482537,
+            16.5846971859131,
+            12.831261970578721,
+            16.701862983095232,
+            13.239297643944706,
+            14.167080833639805
+          ],
+          "epochs": [
+            10,
+            21,
+            8,
+            12,
+            18
+          ]
+        },
+        {
+          "fold": 6,
+          "winner": 5,
+          "validation_mse": [
+            4.3999671124973645,
+            3.245498802760056,
+            2.751207667697345,
+            3.7297247941335008,
+            3.3278212661393543,
+            2.6367874674896066
+          ],
+          "epochs": [
+            15,
+            12,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "lr": 3e-06,
+          "maxepochs": 3
+        },
+        {
+          "lr": 3e-06,
+          "maxepochs": 10
+        },
+        {
+          "lr": 3e-06,
+          "maxepochs": 30
+        },
+        {
+          "lr": 1e-05,
+          "maxepochs": 3
+        },
+        {
+          "lr": 1e-05,
+          "maxepochs": 10
+        },
+        {
+          "lr": 1e-05,
+          "maxepochs": 30
+        }
+      ]
+    },
+    "PROSTATA end-to-end": {
+      "target": "ddG",
+      "aggregation": "mean",
+      "folds": [
+        {
+          "fold": 0,
+          "winner": 1,
+          "validation_mse": [
+            3.0148378214782596,
+            2.999663151830155,
+            3.0063438982131436,
+            3.6366641206312087,
+            3.1404981013792233,
+            3.023237478833866,
+            6.320096584298419,
+            3.4308165518784612,
+            3.2071352303012803,
+            4.226995231564945,
+            3.2015795128480646,
+            3.1372478073253296
+          ],
+          "epochs": [
+            1,
+            10,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "fold": 1,
+          "winner": 11,
+          "validation_mse": [
+            29.54298248254725,
+            16.99827512631291,
+            14.639341509523883,
+            20.20095241919064,
+            15.250482888498444,
+            14.596753445959843,
+            16.073615320288596,
+            14.358866217960124,
+            14.182928368107213,
+            17.481623457501097,
+            14.904791846463214,
+            11.790360286495268
+          ],
+          "epochs": [
+            2,
+            10,
+            6,
+            2,
+            3
+          ]
+        },
+        {
+          "fold": 2,
+          "winner": 11,
+          "validation_mse": [
+            1.436479285857963,
+            0.6013731244801791,
+            0.5166833916350508,
+            0.735453038898006,
+            0.4596977769948263,
+            0.45634845022394055,
+            0.787229581965259,
+            0.5697015039139026,
+            0.470812204545072,
+            0.659816476221695,
+            0.54217602477716,
+            0.36712397756465237
+          ],
+          "epochs": [
+            12,
+            6,
+            10,
+            18,
+            1
+          ]
+        },
+        {
+          "fold": 3,
+          "winner": 8,
+          "validation_mse": [
+            9.174958132557496,
+            5.001790112237415,
+            4.44692878832109,
+            5.833076100331345,
+            4.176841626830375,
+            3.3520955943072144,
+            4.643400082650896,
+            3.565962838699667,
+            2.8618329163780523,
+            4.09071577727055,
+            3.871075617763834,
+            3.5275050468522897
+          ],
+          "epochs": [
+            5,
+            22,
+            7,
+            8,
+            12
+          ]
+        },
+        {
+          "fold": 4,
+          "winner": 10,
+          "validation_mse": [
+            29.6822181807198,
+            22.961381618109908,
+            19.763245512520154,
+            25.982020894634573,
+            21.989412487221262,
+            21.65008198332923,
+            22.96869703430612,
+            22.152192494824288,
+            19.076046077605163,
+            22.096765825507664,
+            18.963099617304945,
+            19.92843767112066
+          ],
+          "epochs": [
+            6,
+            7,
+            1,
+            5,
+            8
+          ]
+        },
+        {
+          "fold": 5,
+          "winner": 11,
+          "validation_mse": [
+            21.241079380918134,
+            15.43801990662397,
+            12.884152150983326,
+            18.650642163291504,
+            13.253056482991596,
+            13.063891941774854,
+            16.29968500227036,
+            14.729567003272583,
+            13.69556477383244,
+            15.849132642040889,
+            12.832465120023517,
+            12.14056086621392
+          ],
+          "epochs": [
+            16,
+            10,
+            3,
+            5,
+            7
+          ]
+        },
+        {
+          "fold": 6,
+          "winner": 8,
+          "validation_mse": [
+            4.69699728290413,
+            3.065632663610247,
+            2.4669145530136554,
+            3.534039348644967,
+            2.8077330714053446,
+            2.4632100730948805,
+            2.4667948078123247,
+            2.4143299731186327,
+            1.6421436251134713,
+            2.968504627297807,
+            1.9207312155129102,
+            1.977672094898505
+          ],
+          "epochs": [
+            5,
+            10,
+            11,
+            3,
+            11
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "lr": 1e-06,
+          "maxepochs": 3
+        },
+        {
+          "lr": 1e-06,
+          "maxepochs": 10
+        },
+        {
+          "lr": 1e-06,
+          "maxepochs": 30
+        },
+        {
+          "lr": 3e-06,
+          "maxepochs": 3
+        },
+        {
+          "lr": 3e-06,
+          "maxepochs": 10
+        },
+        {
+          "lr": 3e-06,
+          "maxepochs": 30
+        },
+        {
+          "lr": 1e-05,
+          "maxepochs": 3
+        },
+        {
+          "lr": 1e-05,
+          "maxepochs": 10
+        },
+        {
+          "lr": 1e-05,
+          "maxepochs": 30
+        },
+        {
+          "lr": 3e-05,
+          "maxepochs": 3
+        },
+        {
+          "lr": 3e-05,
+          "maxepochs": 10
+        },
+        {
+          "lr": 3e-05,
+          "maxepochs": 30
+        }
+      ]
+    },
+    "PROSTATA fixed recipe": {
+      "target": "ddG",
+      "aggregation": "mean",
+      "folds": [
+        {
+          "fold": 0,
+          "winner": 0,
+          "validation_mse": [],
+          "epochs": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "fold": 1,
+          "winner": 0,
+          "validation_mse": [],
+          "epochs": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "fold": 2,
+          "winner": 0,
+          "validation_mse": [],
+          "epochs": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "fold": 3,
+          "winner": 0,
+          "validation_mse": [],
+          "epochs": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "fold": 4,
+          "winner": 0,
+          "validation_mse": [],
+          "epochs": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "fold": 5,
+          "winner": 0,
+          "validation_mse": [],
+          "epochs": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "fold": 6,
+          "winner": 0,
+          "validation_mse": [],
+          "epochs": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "lr": 1e-05,
+          "maxepochs": 3
+        }
+      ]
     }
-  }
+  },
+  "selection": "For MT-dG folding, screen 17 settings with member 0. Compare setting 0 and the two best remaining settings by validation MSE, averaging the three predictor outputs per encoder before averaging MSE across encoders. For direct mutation effects use the six-setting grid and ensemble validation MSE. Use forward-only PROSTATA training, as in the eight-fold benchmark."
 }

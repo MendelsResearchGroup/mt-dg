@@ -14,10 +14,45 @@ def scores(y, prediction):
     return r2, np.abs(error).mean(axis=-2)
 
 
+def verify_position_holdout(data, refs):
+    """SI Section 2.3 uses all ten label temperatures and excludes WT from scoring."""
+    folder = data / 'position_holdout'
+    splits = json.loads((data / 'position_holdout_protocol.json').read_text())['splits']
+    rows = pd.read_csv(folder / 'predictions.csv')
+    assert len(splits) == 7 and len(rows) == 370
+    for split in splits:
+        fold = rows[rows.fold == split['fold']]
+        assert set(fold.mutant) == set(split['test'])
+        assert set(split['test']).isdisjoint(split['refit'])
+        assert (fold.test_position == split['test_position']).all()
+        assert (fold.validation_position == split['validation_position']).all()
+        assert all(int(n[1:-1]) == split['test_position'] for n in split['test'])
+
+    table = rows.pivot(index='mutant', columns='temperature_K')
+    with np.load(folder / 'members.npz') as controls, np.load(data / 'position_holdout_predictions.npz') as multi:
+        names, temps = controls['mutants'], controls['temperatures']
+        assert len(set(names)) == 37 and set(names) == set(refs.index) - {'WT'}
+        np.testing.assert_array_equal(temps, refs.columns)
+        np.testing.assert_array_equal(names, multi['mutants'])
+        np.testing.assert_array_equal(temps, multi['temperatures'])
+        y = refs.loc[names, temps].to_numpy()
+        np.testing.assert_allclose(table['reference'].loc[names, temps], y, atol=2e-6, rtol=0)
+        np.testing.assert_allclose(multi['truth'], y, atol=2e-6, rtol=0)
+        for model, expected in [('static', -0.244), ('single', -0.114), ('multi', 0.488)]:
+            members = multi['individual_predictions'] if model == 'multi' else controls[model]
+            assert members.shape == (9, 37, 10) and np.isfinite(members).all()
+            prediction = members.mean(0)
+            np.testing.assert_allclose(table[model].loc[names, temps], prediction, atol=2e-6, rtol=0)
+            r2, mae = scores(y, prediction)
+            assert round(r2.mean(), 3) == expected
+            print(f'Position holdout {model}: mean R² {r2.mean():.3f}, MAE {mae.mean():.3f} kJ/mol')
+
+
 def main():
     data = HERE / 'data'
     figure = pd.read_csv(data / 'figure2_predictions.csv').pivot(index='mutant', columns='temperature_K')
     refs = figure['reference']
+    verify_position_holdout(data, refs)
     # Figure 2 uses separate pairs. The older pooled controls have different scores.
     with np.load(HERE.parent / 'data/single_temperature_members.npz') as single:
         single_mean = single['predictions'].mean(0)

@@ -16,6 +16,8 @@ Figure 2d,e uses all ten label temperatures. Each source contributes one origina
 
 [Figure 2 predictions (CSV)](evaluation/data/figure2_predictions.csv) contains 380 rows, one per sequence and temperature. For the fixed-budget comparison, use the two columns ending in `_target_label`. Compute R² and mean absolute error (kJ/mol) at each temperature, then average each metric over the ten temperatures.
 
+[SI Section 2.3 position holdout](evaluation/data/position_holdout) compares the three predictors on seven held-out positions using labels at all ten temperatures.
+
 ## Citation
 
 Alexander Zhilkin, Liad Habot and Dan Mendels. *Learning Conformational Free-Energy Differences from Short Multitemperature Molecular Dynamics Simulations*. bioRxiv, 2026. [doi:10.64898/2026.12.15.774273](https://doi.org/10.64898/2026.12.15.774273).

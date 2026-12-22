@@ -4,6 +4,8 @@
 
 Code and data for *Learning Conformational Free-Energy Differences from Short Multitemperature Molecular Dynamics Simulations*. The dataset covers CLN025 and 37 point mutants at 340–520 K.
 
+The reference folding free energies (ΔG) come from the parallel tempering MD simulations reported by [Medaparambath, Zhilkin and Mendels (2026)](https://doi.org/10.1021/acs.jcim.6c00674), with linear interpolation between temperatures where needed.
+
 | Figure 2 predictor | Input per sequence | Mean R² | MAE (kJ/mol) |
 |---|---|---:|---:|
 | [Static MLP](mtdg/static.py) | One energy-minimized folded structure, reused at every target temperature. | 0.250 | 2.078 |

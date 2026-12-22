@@ -20,6 +20,12 @@ Figure 2d,e uses all ten label temperatures. Each source contributes one origina
 
 [SI Section 2.3 position holdout](evaluation/data/position_holdout) compares the three predictors on seven held-out positions using labels at all ten temperatures.
 
+## Licensing
+
+The original MT-dG code is available under the [PolyForm Noncommercial License 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.txt).
+The project's original data, trained MT-dG weights and documentation are available under [CC BY-NC 4.0](LICENSES/CC-BY-NC-4.0.txt), including the data and weights in the [paper-inputs-v1 release](https://github.com/MendelsResearchGroup/mt-dg/releases/tag/paper-inputs-v1).
+Third-party materials retain their own terms. See [LICENSE](LICENSE) for the scope, attribution and RaSP exception.
+
 ## Citation
 
 Alexander Zhilkin, Liad Habot and Dan Mendels. *Learning Conformational Free-Energy Differences from Short Multitemperature Molecular Dynamics Simulations*. bioRxiv, 2026. [doi:10.64898/2026.12.15.774273](https://doi.org/10.64898/2026.12.15.774273).

@@ -1,0 +1,36 @@
+MT-dG licensing
+
+Each license applies to the material described below, including the MT-dG
+snapshot at commit f06497215d083f70120b9346d0bb3354cd69cf5a. The licenses
+cover only rights the MT-dG licensors can grant.
+
+Software
+
+The original MT-dG source code, scripts and notebook code are licensed under
+the PolyForm Noncommercial License 1.0.0 (PolyForm-Noncommercial-1.0.0).
+See LICENSES/PolyForm-Noncommercial-1.0.0.txt for the full terms.
+
+Data, model weights and documentation
+
+The original MT-dG data, simulation descriptors, predictions, trained MT-dG
+weights, documentation and notebook prose are licensed under Creative Commons
+Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). This includes
+the MT-dG data and weights in multi.zip and the ten single-temperature ZIPs
+in the paper-inputs-v1 release. See LICENSES/CC-BY-NC-4.0.txt and
+https://creativecommons.org/licenses/by-nc/4.0/.
+
+For attribution, credit Alexander Zhilkin, Liad Habot and Dan Mendels,
+MT-dG, https://github.com/MendelsResearchGroup/mt-dg. Include the applicable
+license and indicate changes as specified by its terms.
+
+Third-party material
+
+Third-party software, data and models retain their respective terms. The
+licenses above do not grant additional rights to those materials. In
+particular, the RaSP code in evaluation/data/benchmark/refit_materials.zip
+under paper_one/external/rasp/ is Copyright 2022 - University of Copenhagen
+and licensed under Apache License 2.0. Preserve its bundled LICENSE.txt.
+The full Apache license is in LICENSES/Apache-2.0.txt.
+
+Uses beyond the scope of the applicable license require separate permission
+from the relevant rights holders unless otherwise permitted by law.
